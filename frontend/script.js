@@ -245,7 +245,7 @@ function addColumnInput() {
     <option value="" disabled selected>Timing</option>
     <option value="hand">Hand timing</option>
     <option value="electronic_no_rt">Electronic timing (no RT)</option>
-    <option value="electronic_with_rt">Electronic timing (with RT)</option>
+    <option value="electronic_with_rt">Competition Timing</option>
   `;
   sliderDiv.appendChild(timingSelect);
   div.appendChild(sliderDiv);
@@ -314,8 +314,18 @@ document.getElementById('predictionForm').addEventListener('submit', async funct
       return;
     }
 
-    const pred = data.prediction;
+    let pred = data.prediction;
     const mae = data.mean_absolute_error;
+    const targetTimingEl = document.getElementById('targetTiming');
+    if (targetTimingEl) {
+      const targetTiming = targetTimingEl.value;
+      // Same adjustments used for inputs, applied to the OUTPUT: the model's
+      // raw prediction is on competition-timing terms (0 offset), so showing
+      // it "as hand timing" or "as electronic no-RT" means adding the same
+      // offset the other direction would have subtracted.
+      if (targetTiming === 'hand') pred += 0.45;
+      else if (targetTiming === 'electronic_no_rt') pred += 0.2;
+    }
     document.getElementById('resultTime').textContent = `${pred.toFixed(2)}s`;
     document.getElementById('resultLabel').textContent = req.targetLabel;
     document.getElementById('resultMae').textContent = `± ${mae.toFixed(2)}s (MAE)`;

@@ -100,19 +100,23 @@ function buildSprintFourHundredEntries() {
   });
 
   // -- intervals (always after every point, sorted by [start,end]) --
-  const fourHundredIntervalSet = new Set(FOUR_HUNDRED_INTERVALS.map(([a, b]) => `${a}-${b}`));
+  // Now valid TARGETS too, same as points -- "what will my 300-350m split be"
+  // works the same way "what will my 300m split be" already did.
   SPRINT_INTERVALS.forEach(([a, b]) => {
     entries.push({
       value: `sprint::${a}-${b}m`, label: `${a}-${b}m`, kind: 'interval', dist: [a, b],
-      target: false, bold: false,
+      target: true, bold: false,
     });
   });
   FOUR_HUNDRED_INTERVALS.forEach(([a, b]) => {
     const dupedInSprint = SPRINT_INTERVALS.some(([sa, sb]) => sa === a && sb === b);
     const label = dupedInSprint ? `${a}-${b}m (split 400m)` : `${a}-${b}m`;
     entries.push({
-      value: `four_hundred::${a}-${b}m`, label, kind: 'interval', dist: [a, b],
-      target: false, bold: false,
+      // NOTE: the 400m csv's own interval columns are named "50m-100m" (m
+      // after BOTH numbers), unlike the sprint csvs' "50-100m" (m only after
+      // the second) -- the tagged *value* must match the real column exactly.
+      value: `four_hundred::${a}m-${b}m`, label, kind: 'interval', dist: [a, b],
+      target: true, bold: false,
     });
   });
 

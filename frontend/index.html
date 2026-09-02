@@ -109,6 +109,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .column-input select,.column-input input{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
     .column-input select:focus,.column-input input:focus{border-color:var(--blue);background:#fff;}
     .column-input button{background:#fdeaea;color:#d94040;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+    .target-row{display:grid;grid-template-columns:1.6fr 1.2fr;gap:8px;align-items:center;margin-bottom:10px;}
+    .target-row select{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .target-row select:focus{border-color:var(--blue);background:#fff;}
     #addInputBtn{margin-top:2px;margin-bottom:6px;background:none;border:2px dashed #cfe0e8;color:var(--blue-dk);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;}
     #addInputBtn:hover{background:#f4fafd;}
     #predictionForm button[type="submit"]{width:100%;margin-top:6px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
@@ -134,6 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .card{padding:20px 16px 18px;}
       .header h1{font-size:34px;}
       .column-input{grid-template-columns:1fr;}
+      .target-row{grid-template-columns:1fr;}
       .full-text-section{padding:28px 22px;}
     }
   </style>
@@ -194,14 +198,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div id="modeNav" class="mode-nav"></div>
   <div id="subNav" class="sub-nav"></div>
 
-  <div class="section-label">Your <span>Inputs</span></div>
+  <div class="section-label">My <span>Times</span></div>
   <form id="predictionForm">
     <div id="columnInputs"></div>
     <button type="button" id="addInputBtn">+ Add another input</button>
 
     <div class="divider"></div>
-    <div class="section-label">Target Distance</div>
-    <div class="field"><select id="targetColumn" required></select></div>
+    <div class="section-label">Target <span>Distance</span></div>
+    <div class="target-row">
+      <select id="targetColumn" required></select>
+      <select id="targetTiming">
+        <option value="electronic_with_rt" selected>Competition Timing</option>
+        <option value="hand">Hand timing</option>
+        <option value="electronic_no_rt">Electronic timing (no RT)</option>
+      </select>
+    </div>
 
     <button type="submit">Predict</button>
   </form>

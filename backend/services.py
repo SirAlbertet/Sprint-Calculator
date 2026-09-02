@@ -382,15 +382,29 @@ def _bridge_into_four_hundred(sprint_native, fourhundred_native, target_col, adj
     return pred, mae + extra_mae
 
 
-SPRINT_REAL_COLUMNS_BRIDGEABLE = {"100m", "200m"}  # the only bridgeable distances that
-                                                     # actually exist as real columns in
-                                                     # either sprint csv; 150/180 exist too
-                                                     # but only as within-200m splits, not as
-                                                     # a "target the sprint model can hit" the
-                                                     # same way -- handled generically below.
+SPRINT_REAL_COLUMNS_BRIDGEABLE = {"100m", "150m", "180m", "200m"}  # bridgeable distances
+                                                     # that actually exist as real columns in
+                                                     # a sprint csv (150m/180m are genuine
+                                                     # columns of the 200m csv). Only
+                                                     # 250m/300m/350m have no real backing
+                                                     # anywhere in the sprint data.
 
 
 def _bridge_into_sprint(sprint_native, fourhundred_native, target_col, adjustments):
+    # The frontend's "bare" synthetic entries for 250/300/350m (there's no
+    # standalone race at these distances, only a normalized estimate) get
+    # tagged "sprint::250m" etc. -- but "250m"/"300m"/"350m" are NOT real
+    # columns in either sprint csv, so they must never be handed to
+    # train_and_predict_multiple_csvs as-is (that's exactly what caused the
+    # "at least one array or dtype is required" crash). Reclassify any such
+    # fake key here: it represents a standalone-scale value, so +adjustment
+    # converts it to the 400m-native scale, same formula _bridge_into_four_hundred
+    # already uses for these exact same tags.
+    sprint_native = dict(sprint_native)
+    fourhundred_native = dict(fourhundred_native)
+    for fake_key in [k for k in sprint_native if k in adjustments and k not in SPRINT_REAL_COLUMNS_BRIDGEABLE]:
+        fourhundred_native.setdefault(fake_key, sprint_native.pop(fake_key) + adjustments[fake_key])
+
     # If the TARGET itself is a bridge-only distance with no real backing
     # column in the sprint csvs (150/180/250/300/350 -- there has never been
     # a standalone race at any of these), we can't ask the sprint engine for

@@ -1,8 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from services import train_and_predict_multiple_csvs, train_and_predict_event, compute_percentile, predict_100_200_400, _reliability_warning
 import warnings
+import traceback
 
 warnings.filterwarnings("ignore")
 
@@ -11,10 +13,31 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,  # "*" + credentials=True is invalid per the CORS
+                              # spec -- browsers silently reject it with a bare
+                              # "Failed to fetch". This API has no login/cookies,
+                              # so credentials were never actually needed.
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def catch_all_exceptions(request: Request, exc: Exception):
+    """
+    Without this, an unhandled crash anywhere below (a bug, bad input causing
+    a numpy/sklearn error, etc.) produces a raw response with NO CORS headers
+    -- browsers then report a confusing generic "blocked by CORS policy" /
+    "Failed to fetch" instead of showing the real error. This guarantees every
+    response, crash or not, always carries the CORS headers and a readable
+    JSON body with the actual Python error.
+    """
+    print("UNHANDLED EXCEPTION:", "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)))
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Internal error: {exc}"},
+        headers={"Access-Control-Allow-Origin": "*"},
+    )
 
 class PredictionInput(BaseModel):
     input: dict
