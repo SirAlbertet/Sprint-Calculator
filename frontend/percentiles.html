@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W5TJFTKC');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <script>
+  if (window.location.hostname === 'sprint-calculator.onrender.com') {
+    window.location.replace('https://sprintcalculator.com' + window.location.pathname);
+  }
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentiles — Sprint Calculator</title>
+  <link rel="canonical" href="https://sprintcalculator.com/percentiles.html" />
+  <link rel="icon" href="logo.png" type="image/png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: rgb(88,196,243); --blue-dk: rgb(37,158,210);
+      --bg: rgb(219,234,241); --dark: #1c2b35;
+      --white: #ffffff; --text: #111; --muted: #666;
+    }
+    body { font-family:'Barlow',sans-serif; background:var(--bg); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:84px 24px 48px; }
+
+    .navbar{position:fixed;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-between;padding:10px 32px;z-index:1000;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;}
+    .nav-logo img{width:32px;height:32px;}
+    .nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;}
+    .nav-link{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;transition:background .2s,color .2s;white-space:nowrap;background:transparent;}
+    .nav-link:hover{background:rgb(219,234,241);color:#000;}
+    .nav-dropdown{position:relative;display:inline-block;}
+    .nav-dropdown-trigger{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s;white-space:nowrap;}
+    .nav-dropdown-trigger:hover{background:rgb(219,234,241);color:#000;}
+    .nav-dropdown-trigger::after{content:'▾';font-size:10px;opacity:.6;}
+    .nav-dropdown-trigger.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown-trigger.active::after{opacity:1;}
+    .nav-dropdown-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:8px;z-index:200;min-width:200px;}
+    .nav-dropdown-menu-inner{background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);overflow:hidden;}
+    .nav-dropdown:hover .nav-dropdown-menu{display:block;}
+    .nav-dropdown-item{display:block;text-decoration:none;color:#333;font-size:13px;font-weight:600;padding:11px 18px;transition:background .15s,color .15s;border-bottom:1px solid rgba(0,0,0,.05);}
+    .nav-dropdown-item:last-child{border-bottom:none;}
+    .nav-dropdown-item:hover{background:rgb(219,234,241);color:rgb(37,158,210);}
+    .nav-dropdown-item.active{color:rgb(37,158,210);}
+    .nav-legal{display:flex;align-items:center;gap:4px;}
+    .nav-policy{text-decoration:none;color:#999;font-size:12px;padding:7px 14px;border-radius:5px;transition:color .2s,background .2s;white-space:nowrap;}
+    .nav-policy:hover{color:#444;background:rgb(219,234,241);}
+    .nav-legal-sep{color:#ddd;font-size:12px;user-select:none;}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:5px;transition:background .2s;}
+    .nav-hamburger:hover{background:rgb(219,234,241);}
+    .nav-hamburger span{display:block;width:22px;height:2px;background:#444;border-radius:2px;}
+    .nav-hamburger span+span{margin-top:5px;}
+    .nav-mobile-menu{display:none;position:fixed;top:52px;left:0;width:100%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:999;flex-direction:column;padding:8px 0 12px;}
+    .nav-mobile-menu.open{display:flex;}
+    .nav-mobile-item{text-decoration:none;color:#333;font-size:15px;font-weight:600;padding:13px 24px;border-bottom:1px solid rgba(0,0,0,.04);transition:background .15s;}
+    .nav-mobile-item:hover{background:rgb(219,234,241);}
+    .nav-mobile-item.active{color:rgb(88,196,243);}
+    .nav-mobile-sep{height:1px;background:rgba(0,0,0,.06);margin:4px 0;}
+    .nav-mobile-legal{text-decoration:none;color:#999;font-size:13px;padding:10px 24px;display:block;transition:background .15s;}
+    @media(max-width:768px){
+      .navbar{padding:10px 16px;} .nav-links{display:none;} .nav-legal{display:none;}
+      .nav-hamburger{display:flex;flex-direction:column;justify-content:center;}
+    }
+
+    .header{text-align:center;margin-bottom:24px;}
+    .header .tag{display:inline-block;background:rgba(88,196,243,.18);color:var(--blue-dk);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;}
+    .header h1{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;text-transform:uppercase;color:var(--dark);line-height:1.0;letter-spacing:-0.5px;}
+    .header h1 span{color:var(--blue);}
+    .header p{margin-top:6px;font-size:13px;color:var(--muted);max-width:480px;}
+    .card{background:var(--white);border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.10);width:100%;max-width:560px;padding:28px 32px 24px;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dark);margin-bottom:14px;}
+    .section-label span{color:var(--blue);}
+    .divider{height:1px;background:#e8f1f6;margin:20px 0;}
+    .field{margin-bottom:14px;}
+    .field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+    .field select,.field input{width:100%;padding:10px 12px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;appearance:none;}
+    .field select:focus,.field input:focus{border-color:var(--blue);background:#fff;}
+    #percentileForm button[type="submit"]{width:100%;margin-top:6px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+    #percentileForm button[type="submit"]:hover{background:var(--blue-dk);}
+
+    .result-box{background:var(--dark);border-radius:12px;padding:22px 24px;text-align:center;margin-top:18px;}
+    .result-pct{font-family:'Barlow Condensed',sans-serif;font-size:54px;font-weight:800;color:var(--white);line-height:1;}
+    .result-text{font-size:14px;color:rgba(255,255,255,.85);margin-top:6px;}
+    .result-bar-track{background:rgba(255,255,255,.15);border-radius:6px;height:8px;margin-top:14px;overflow:hidden;}
+    .result-bar-fill{background:var(--blue);height:100%;border-radius:6px;transition:width .3s;}
+
+    .error{background:#fdeaea;border-radius:10px;padding:14px 18px;margin-top:14px;color:#b23b3b;font-size:13px;font-weight:600;}
+
+    .full-text-section{background:#fff;border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.08);width:100%;max-width:560px;padding:40px 40px;margin-top:28px;}
+    .section-tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dk);margin-bottom:10px;}
+    .full-text-section h2{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:#111;margin-bottom:16px;line-height:1.15;text-transform:uppercase;}
+    .full-text-section p{font-size:14px;color:#555;line-height:1.8;}
+    .full-text-section p+p{margin-top:12px;}
+
+    @media(max-width:600px){
+      .card{padding:20px 16px 18px;} .header h1{font-size:34px;} .full-text-section{padding:28px 22px;}
+    }
+  </style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Sprint Calculator"></a>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="index.html" class="nav-dropdown-trigger active">Calculators</a>
+      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+        <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
+        <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
+        <a href="percentiles.html" class="nav-dropdown-item active">Percentiles</a>
+      </div></div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="gear.html" class="nav-dropdown-trigger">Gear</a>
+      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+        <a href="gear.html" class="nav-dropdown-item">All Gear</a>
+        <a href="gear.html#timing" class="nav-dropdown-item">Timing</a>
+        <a href="gear.html#performance-tech" class="nav-dropdown-item">Performance Tech</a>
+        <a href="gear.html#nutrition-recovery" class="nav-dropdown-item">Nutrition & Recovery</a>
+      </div></div>
+    </div>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+  <div class="nav-legal">
+    <a href="privacy.html" class="nav-policy">Privacy</a>
+    <span class="nav-legal-sep">·</span>
+    <a href="terms_cond.html" class="nav-policy">Terms</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-mobile-item active">Calculators</a>
+  <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
+  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
+  <a href="percentiles.html" class="nav-mobile-item active" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
+  <a href="gear.html" class="nav-mobile-item">Gear</a>
+  <a href="gear.html#timing" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Timing</a>
+  <a href="gear.html#performance-tech" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Performance Tech</a>
+  <a href="gear.html#nutrition-recovery" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Nutrition & Recovery</a>
+  <a href="about.html" class="nav-mobile-item">About</a>
+  <div class="nav-mobile-sep"></div>
+  <a href="privacy.html" class="nav-mobile-legal">Privacy Policy</a>
+  <a href="terms_cond.html" class="nav-mobile-legal">Terms & Conditions</a>
+</div>
+
+<div class="header">
+  <div class="tag">A Sprint Calculator Tool</div>
+  <h1>Percentiles</h1>
+  <p>See how any split of your race compares to thousands of real performances.</p>
+</div>
+
+<div class="card">
+  <div class="section-label">Your <span>Time</span></div>
+  <form id="percentileForm">
+    <div class="field"><label>Race</label><select id="raceSelect" required></select></div>
+    <div class="field"><label>Split / distance</label><select id="columnSelect" required></select></div>
+    <div class="field"><label>Your time (seconds)</label><input type="number" id="valueInput" step="any" placeholder="e.g. 11.20" required></div>
+    <button type="submit">Check percentile</button>
+  </form>
+
+  <div id="error" class="error" style="display:none;"><span id="errorMessage"></span></div>
+
+  <div id="result" style="display:none;">
+    <div class="result-box">
+      <div class="result-pct" id="resultPct">—</div>
+      <div class="result-text" id="resultText">—</div>
+      <div class="result-bar-track"><div class="result-bar-fill" id="resultBar" style="width:0%;"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="full-text-section">
+  <div class="section-tag">How It Works</div>
+  <h2>About Percentiles</h2>
+  <p>This tool compares any time you enter — a full race result or a single split — against every matching performance in the database, and tells you how it ranks. A percentile of 80 means your time is faster than 80% of the performances on record for that distance.</p>
+  <p>Because splits are checkpoints within a longer race, you can check the same race at several points to see where your strengths and weaknesses show up — for example, a strong first 200m of a 400m paired with a weaker final 100m.</p>
+  <p>One honest caveat: this database leans heavily toward high-level competitive athletes, so most percentiles will look lower than you might expect. A "40th percentile" split here can still be a very good time in absolute terms — don't let the number alone discourage you.</p>
+</div>
+
+<script src="events_config.js"></script>
+<script src="percentile_script.js"></script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+</script>
+</body>
+</html>

@@ -11,30 +11,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta charset="UTF-8">
   <script>
   if (window.location.hostname === 'sprint-calculator.onrender.com') {
-    window.location.replace(
-      'https://sprintcalculator.com' + window.location.pathname
-    );
+    window.location.replace('https://sprintcalculator.com' + window.location.pathname);
   }
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprint Calculator — Time Predictor 10m to 200m</title>
-  <meta property="og:title" content="Sprint Calculator — Time Predictor 10m to 200m" />
-  <meta name="description" content="Predict your 100m or 200m race time from any training split. AI-powered tool trained on 10,000+ official races. Free, instant, built by sprinters." />
-  <meta property="og:description" content="Predict your 100m or 200m race time from any training split. AI-powered tool trained on 10,000+ official races. Free, instant, built by sprinters." />
-  <meta property="og:image" content="logo.png" />
-  <meta property="og:url" content="https://sprintcalculator.com/" />
+  <title>Sprint Calculator — Predict Your Sprint Times</title>
   <link rel="canonical" href="https://sprintcalculator.com" />
   <link rel="icon" href="logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8609690760733686" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8609690760733686" crossorigin="anonymous"></script>
-  <meta name="google-adsense-account" content="ca-pub-8609690760733686">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: rgb(88,196,243); --blue-dk: rgb(37,158,210);
+      --bg: rgb(219,234,241); --dark: #1c2b35;
+      --white: #ffffff; --text: #111; --muted: #666;
+    }
+    body { font-family:'Barlow',sans-serif; background:var(--bg); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:84px 24px 48px; }
 
     /* ── NAVBAR ── */
     .navbar{position:fixed;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-between;padding:10px 32px;z-index:1000;}
@@ -61,14 +58,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-policy:hover{color:#444;background:rgb(219,234,241);}
     .nav-policy.active{color:rgb(37,158,210);font-weight:600;}
     .nav-legal-sep{color:#ddd;font-size:12px;user-select:none;}
-
-    /* Hamburger — ocult en desktop */
     .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:5px;transition:background .2s;}
     .nav-hamburger:hover{background:rgb(219,234,241);}
     .nav-hamburger span{display:block;width:22px;height:2px;background:#444;border-radius:2px;}
     .nav-hamburger span+span{margin-top:5px;}
-
-    /* Menú mòbil */
     .nav-mobile-menu{display:none;position:fixed;top:52px;left:0;width:100%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:999;flex-direction:column;padding:8px 0 12px;}
     .nav-mobile-menu.open{display:flex;}
     .nav-mobile-item{text-decoration:none;color:#333;font-size:15px;font-weight:600;padding:13px 24px;border-bottom:1px solid rgba(0,0,0,.04);transition:background .15s;}
@@ -77,30 +70,86 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-mobile-sep{height:1px;background:rgba(0,0,0,.06);margin:4px 0;}
     .nav-mobile-legal{text-decoration:none;color:#999;font-size:13px;padding:10px 24px;display:block;transition:background .15s;}
     .nav-mobile-legal:hover{background:rgb(219,234,241);}
-
     @media(max-width:768px){
-      .navbar{padding:10px 16px;}
-      .nav-links{display:none;}
-      .nav-legal{display:none;}
+      .navbar{padding:10px 16px;} .nav-links{display:none;} .nav-legal{display:none;}
       .nav-hamburger{display:flex;flex-direction:column;justify-content:center;}
+    }
+
+    /* ── CONTENT ── */
+    .header{text-align:center;margin-bottom:24px;}
+    .header .tag{display:inline-block;background:rgba(88,196,243,.18);color:var(--blue-dk);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;}
+    .header h1{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;text-transform:uppercase;color:var(--dark);line-height:1.0;letter-spacing:-0.5px;}
+    .header h1 span{color:var(--blue);}
+    .header p{margin-top:6px;font-size:13px;color:var(--muted);}
+    .card{background:var(--white);border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.10);width:100%;max-width:720px;padding:28px 32px 24px;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dark);margin-bottom:14px;}
+    .section-label span{color:var(--blue);}
+    .divider{height:1px;background:#e8f1f6;margin:20px 0;}
+
+    /* mode / sub selector */
+    .mode-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;}
+    .mode-btn{padding:11px 16px;font-size:14px;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue-dk);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .mode-btn:hover{background:rgb(238,246,249);}
+    .mode-btn.active{background:var(--blue);color:#fff;}
+    .sub-nav{display:flex;gap:6px;justify-content:center;margin-bottom:18px;}
+    .sub-btn{padding:6px 16px;font-size:12px;border-radius:16px;border:1px solid #ccc;background:#fff;color:#555;cursor:pointer;font-family:'Barlow',sans-serif;}
+    .sub-btn.active{background:var(--dark);color:#fff;border-color:var(--dark);font-weight:700;}
+
+    /* quick target chips */
+    .quick-targets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+    .quick-target-btn{padding:8px 16px;font-size:13px;font-weight:700;border-radius:20px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .quick-target-btn:hover{background:#f2f2f2;}
+    .quick-target-btn.active{background:var(--dark);color:#fff;}
+
+    .field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+    .field select,.field input{width:100%;padding:9px 12px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;appearance:none;}
+    .field select:focus,.field input:focus{border-color:var(--blue);background:#fff;}
+
+    .column-input{display:grid;grid-template-columns:1.6fr 1fr 1.2fr auto;gap:8px;align-items:center;margin-bottom:10px;}
+    .column-input select,.column-input input{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .column-input select:focus,.column-input input:focus{border-color:var(--blue);background:#fff;}
+    .column-input button{background:#fdeaea;color:#d94040;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+    #addInputBtn{margin-top:2px;margin-bottom:6px;background:none;border:2px dashed #cfe0e8;color:var(--blue-dk);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;}
+    #addInputBtn:hover{background:#f4fafd;}
+    #predictionForm button[type="submit"]{width:100%;margin-top:6px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+    #predictionForm button[type="submit"]:hover{background:var(--blue-dk);}
+
+    .result-box{background:var(--dark);border-radius:12px;padding:20px 24px;text-align:center;}
+    .result-label-small{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px;}
+    .result-time-big{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;color:var(--white);line-height:1;letter-spacing:-1px;}
+    .result-mae{font-size:17px;font-weight:700;color:rgba(255,255,255,.75);margin-top:10px;}
+
+    .error{background:#fdeaea;border-radius:10px;padding:14px 18px;margin-top:14px;color:#b23b3b;font-size:13px;font-weight:600;}
+    .warning-note{background:#fff8e1;border-radius:10px;padding:12px 16px;margin-top:10px;color:#8a6d1a;font-size:12px;font-weight:600;text-align:center;}
+    .warning-note.severe{background:#fdead9;color:#a04a0a;border:1px solid #f0b784;}
+
+    /* explanation section, About-page style */
+    .full-text-section{background:#fff;border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.08);width:100%;max-width:720px;padding:40px 40px;margin-top:28px;}
+    .section-tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dk);margin-bottom:10px;}
+    .full-text-section h2{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:#111;margin-bottom:16px;line-height:1.15;text-transform:uppercase;}
+    .full-text-section p{font-size:14px;color:#555;line-height:1.8;}
+    .full-text-section p+p{margin-top:12px;}
+
+    @media(max-width:600px){
+      .card{padding:20px 16px 18px;}
+      .header h1{font-size:34px;}
+      .column-input{grid-template-columns:1fr;}
+      .full-text-section{padding:28px 22px;}
     }
   </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <nav class="navbar">
-  <a href="index.html" class="nav-logo">
-    <img src="logo.png" alt="Sprint Calculator">
-  </a>
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Sprint Calculator"></a>
   <div class="nav-links">
     <div class="nav-dropdown">
       <a href="index.html" class="nav-dropdown-trigger active">Calculators</a>
       <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
         <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
         <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
+        <a href="percentiles.html" class="nav-dropdown-item">Percentiles</a>
       </div></div>
     </div>
     <div class="nav-dropdown">
@@ -119,15 +168,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="nav-legal-sep">·</span>
     <a href="terms_cond.html" class="nav-policy">Terms</a>
   </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="nav-mobile-menu" id="mobileMenu">
   <a href="index.html" class="nav-mobile-item active">Calculators</a>
   <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
   <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
+  <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
   <a href="gear.html" class="nav-mobile-item">Gear</a>
   <a href="gear.html#timing" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Timing</a>
   <a href="gear.html#performance-tech" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Performance Tech</a>
@@ -138,63 +186,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="terms_cond.html" class="nav-mobile-legal">Terms & Conditions</a>
 </div>
 
-  <div class="container">    
-    <h1>Sprint Calculator</h1>
-    <div id="infoText">
-      <h3 style="font-size: 14px; font-weight: normal;">
-          For better <span class="highlight">accuracy</span> and <span class="highlight">personalization</span>, add more than one input distance.
-      </h3>
-      <h3 style="font-size: 14px; font-weight: normal; margin-top: 0px;">
-        For example: "30m": 3.97, "50-70m": 1.87 to predict a 100m race.
-      </h3>
-    </div>
-    <button id="toggleTextButton" class="toggle-text-btn"></button>
-    <form id="predictionForm">
-      <label for="inputColumns">Input distances:</label>
-      <div id="columnInputs"></div>
-      <button type="button" onclick="addColumnInput()">Add input</button>
-      <label for="targetColumn">Target Distance:</label>
-      <select id="targetColumn" required></select>
-      <button type="submit">Predict</button>
-    </form>
-    <div id="result" class="result" style="display: none;">
-      <h3>Competition result: <span id="adjustedPrediction"></span> seconds</h3>
-      <p id="predictionText"></p>
-      <p>Expected error (MAE): ± <span id="mae"></span> seconds</p>
-    </div>
-    <div id="error" class="error" style="display: none;">
-      <h3>Error: <span id="errorMessage"></span></h3>
-    </div>
-    <div id="extraText" class="extra-text" style="display: none;">
-      <div class="flags">
-        <img src="gb_flag.png" alt="English" id="englishFlag" class="flag">
-        <img src="esp_flag.png" alt="Español" id="spanishFlag" class="flag">
-      </div>
-      <h3 style="text-align: center;">How to use the Sprint Calculator</h3>
-      <p>Welcome to Sprint Calculator. Please follow the instructions below:</p>
-      <p>Input Distance: Enter the time in seconds for the selected distance.</p>
-      <p>Target Distance: Select the distance for which you would like to predict the time.</p>
-      <p>Timing Menu:</p>
-      <ul>
-        <li><p>Hand Timing: Adds 0.45 seconds to the entered value.</p></li>
-        <li><p>Electronic Timing (No Reaction Time): Adds 0.2 seconds to the entered value. Ideal for tools like Freelap or video software (e.g., Coach Now).</p></li>
-        <li><p>Electronic Timing (With Reaction Time): Competition timing.</p></li>
-      </ul>
-      <button id="closeHelpButton">Hide</button>
-    </div>
-    <div class="contact-info">
-      <div class="email">
-        <a style="text-decoration: none; color: inherit;" href="mailto:sprintcalculator@gmail.com">sprintcalculator@gmail.com</a>
-      </div>
-      <div id="instagramLink">
-        <a href="https://www.instagram.com/sprintcalculator" target="_blank">
-          <img src="instagram.png" alt="Instagram">
-          @sprintcalculator
-        </a>
-      </div>
-    </div>
-  </div>
+<div class="header">
+  <h1>Sprint <span>Calculator</span></h1>
+</div>
 
+<div class="card">
+  <div id="modeNav" class="mode-nav"></div>
+  <div id="subNav" class="sub-nav"></div>
+
+  <div class="section-label">Your <span>Inputs</span></div>
+  <form id="predictionForm">
+    <div id="columnInputs"></div>
+    <button type="button" id="addInputBtn">+ Add another input</button>
+
+    <div class="divider"></div>
+    <div class="section-label">Target Distance</div>
+    <div class="field"><select id="targetColumn" required></select></div>
+
+    <button type="submit">Predict</button>
+  </form>
+
+  <div id="error" class="error" style="display:none;"><span id="errorMessage"></span></div>
+
+  <div id="result" style="display:none;margin-top:18px;">
+    <div class="result-box">
+      <div class="result-label-small" id="resultLabel">—</div>
+      <div class="result-time-big" id="resultTime">—</div>
+      <div class="result-mae" id="resultMae">—</div>
+    </div>
+    <div id="resultWarning" class="warning-note" style="display:none;"></div>
+  </div>
+</div>
+
+<div class="full-text-section">
+  <div class="section-tag">How It Works</div>
+  <h2>About This Calculator</h2>
+  <p>Sprint Calculator uses real race data — thousands of recorded splits from 100m, 200m, 400m, and hurdle races — to predict how your times connect to each other. Give it one or more known times (a full race, or a split within a race) and it estimates another distance using the same underlying pace patterns real athletes show at that level.</p>
+  <p>With a single input, it uses a simple statistical fit. With two or more, it switches to a machine-learning model (XGBoost) trained on the database, which captures pacing patterns a straight line can't. Every prediction also reports its Mean Absolute Error (MAE) — a measure of how much predictions like this one typically miss by, so you know how much to trust the number.</p>
+  <p>Some inputs are marked as splits of a longer race (e.g. "150m (split 400m)") because a mid-race checkpoint is run at a different pace than an all-out effort over that same distance — the calculator accounts for that difference automatically when it converts between a standalone mark and a split.</p>
+</div>
+
+<script src="events_config.js"></script>
 <script src="script.js"></script>
 <script>
   const hamburger = document.getElementById('hamburger');
