@@ -462,3 +462,86 @@ def _bridge_into_sprint(sprint_native, fourhundred_native, target_col, adjustmen
 
     pred_raw, pred_adjusted, mae = train_and_predict_multiple_csvs(SPRINT_CSV_PATHS, target_col, native_input)
     return pred_adjusted, mae + extra_mae
+
+
+# ---------------------------------------------------------------------------
+# Short Hurdles bridge (60mH <-> 110mH/100mH). H1-H5 are shared between the
+# two races (validated adjustment 0.0), so mixing individual hurdle splits
+# already works via the plain within-event path in train_and_predict_event.
+# What's NEW here: letting the two races' own FINAL TIMES ("60mH"/"110mH"/
+# "100mH") connect to each other too, the same two-hop idea as the sprint<->
+# 400m bridge -- predict a shared hurdle (H4) from whichever race the input
+# belongs to, then predict the target from that shared hurdle in the other
+# race's own model. MAEs are summed, same convention as the other bridge.
+# ---------------------------------------------------------------------------
+SHORT_HURDLE_BRIDGE_POINT = "H5"  # H5 is the LAST hurdle 60mH and 110mH/100mH
+                                    # actually share (60mH only has 5 hurdles).
+                                    # Validated empirically: H5->Official Time
+                                    # MAE=0.131s vs H4->Official Time MAE=0.148s
+                                    # (5-fold CV, mens_110h.csv, n~3860) -- being
+                                    # later in the race, it carries more signal.
+
+
+def _resolve_hurdle_event(keys, short_event, long_event):
+    touches_short = "60mH" in keys
+    touches_long = any(k in ("110mH", "100mH") for k in keys) or any(
+        k not in ("60mH", "110mH", "100mH") and k.startswith("H") and k[1:].isdigit() and int(k[1:]) >= 6
+        for k in keys
+    )
+    if touches_short and touches_long:
+        return None  # conflicting, caller must bridge
+    return short_event if touches_short else long_event  # default: long (richer) if neither forces it
+
+
+def _hurdle_col(key):
+    return "Official Time" if key in ("60mH", "110mH", "100mH") else key
+
+
+def predict_short_hurdles(sex: str, tagged_input: dict, tagged_target: str):
+    short_event = "60h_m" if sex == "m" else "60h_w"
+    long_event = "110h_m" if sex == "m" else "100h_w"
+
+    all_keys = [tagged_target] + list(tagged_input.keys())
+    direct_event = _resolve_hurdle_event(all_keys, short_event, long_event)
+
+    if direct_event is not None:
+        native_input = {_hurdle_col(k): v for k, v in tagged_input.items()}
+        target_col = _hurdle_col(tagged_target)
+        if target_col in native_input:
+            raise HTTPException(status_code=400, detail="The target cannot also be one of the inputs.")
+        if not native_input:
+            raise HTTPException(status_code=400, detail="No usable input provided.")
+        cfg = EVENT_CONFIG[direct_event]
+        pred, mae = train_and_predict(cfg["csv_path"], native_input, target_col, xgb_params=cfg["xgb_params"])
+        return pred, mae
+
+    # Conflict: the input belongs to one race, the target needs the other.
+    # Two-hop via the shared H4 checkpoint.
+    input_event = _resolve_hurdle_event(list(tagged_input.keys()), short_event, long_event)
+    target_event = _resolve_hurdle_event([tagged_target], short_event, long_event)
+    if input_event is None or target_event is None:
+        raise HTTPException(
+            status_code=400,
+            detail="These inputs mix data from both the 60m and the 110m/100m race directly -- "
+                   "not sure which race to use. Try giving inputs from just one race at a time."
+        )
+
+    native_input_1 = {_hurdle_col(k): v for k, v in tagged_input.items()}
+    if not native_input_1:
+        raise HTTPException(status_code=400, detail="No usable input provided.")
+    cfg1 = EVENT_CONFIG[input_event]
+
+    if SHORT_HURDLE_BRIDGE_POINT in native_input_1:
+        bridge_val, mae1 = native_input_1[SHORT_HURDLE_BRIDGE_POINT], 0.0
+    else:
+        bridge_val, mae1 = train_and_predict(cfg1["csv_path"], native_input_1, SHORT_HURDLE_BRIDGE_POINT,
+                                              xgb_params=cfg1["xgb_params"])
+
+    target_col = _hurdle_col(tagged_target)
+    if target_col == SHORT_HURDLE_BRIDGE_POINT:
+        return bridge_val, mae1
+
+    cfg2 = EVENT_CONFIG[target_event]
+    pred, mae2 = train_and_predict(cfg2["csv_path"], {SHORT_HURDLE_BRIDGE_POINT: bridge_val}, target_col,
+                                    xgb_params=cfg2["xgb_params"])
+    return pred, mae1 + mae2

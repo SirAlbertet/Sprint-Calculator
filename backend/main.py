@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from services import train_and_predict_multiple_csvs, train_and_predict_event, compute_percentile, predict_100_200_400, _reliability_warning
+from services import train_and_predict_multiple_csvs, train_and_predict_event, compute_percentile, predict_100_200_400, predict_short_hurdles, _reliability_warning
 import warnings
 import traceback
 
@@ -150,3 +150,16 @@ class Bridge400Input(BaseModel):
 @app.post("/predict_sprint_400/")
 async def predict_sprint_400(input_data: Bridge400Input):
     return predict_100_200_400(input_data.input, input_data.target)
+
+
+class ShortHurdlesInput(BaseModel):
+    sex: str      # "m" or "w"
+    input: dict   # e.g. {"60mH": 7.77} or {"H1": 2.44, "H3": 4.42}
+    target: str   # e.g. "110mH" or "H7"
+
+@app.post("/predict_short_hurdles/")
+async def predict_short_hurdles_endpoint(input_data: ShortHurdlesInput):
+    prediction, mae = predict_short_hurdles(input_data.sex, input_data.input, input_data.target)
+    warning_msg, warning_level = _reliability_warning(prediction, mae)
+    return {"prediction": float(prediction), "mean_absolute_error": float(mae),
+            "warning": warning_msg, "warning_level": warning_level}
