@@ -181,6 +181,16 @@ function buildTargetSelect() {
     select.appendChild(opt);
   });
   select.value = TABS[activeTab].defaultTarget;
+  updateTargetTimingState();
+}
+
+function updateTargetTimingState() {
+  const targetTimingEl = document.getElementById('targetTiming');
+  if (!targetTimingEl) return;
+  const { key } = untag(document.getElementById('targetColumn').value);
+  const isInterval = key.includes('-');
+  targetTimingEl.disabled = isInterval;
+  targetTimingEl.style.backgroundColor = isInterval ? 'lightgray' : '';
 }
 
 function buildInputSelect(select) {
@@ -302,7 +312,7 @@ document.getElementById('predictionForm').addEventListener('submit', async funct
     let pred = data.prediction;
     const mae = data.mean_absolute_error;
     const targetTimingEl = document.getElementById('targetTiming');
-    if (targetTimingEl) {
+    if (targetTimingEl && !targetTimingEl.disabled) {
       const targetTiming = targetTimingEl.value;
       // Same adjustments used for inputs, applied to the OUTPUT: the model's
       // raw prediction is on competition-timing terms (0 offset), so showing
@@ -328,6 +338,7 @@ document.getElementById('predictionForm').addEventListener('submit', async funct
 });
 
 document.getElementById('addInputBtn').addEventListener('click', addColumnInput);
+document.getElementById('targetColumn').addEventListener('change', updateTargetTimingState);
 
 renderTabs();
 buildTargetSelect();

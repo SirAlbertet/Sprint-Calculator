@@ -1,4 +1,5 @@
 import pandas as pd
+import re
 from sklearn.metrics import mean_absolute_error
 from sklearn.preprocessing import StandardScaler, PolynomialFeatures
 from sklearn.linear_model import LinearRegression
@@ -484,10 +485,12 @@ SHORT_HURDLE_BRIDGE_POINT = "H5"  # H5 is the LAST hurdle 60mH and 110mH/100mH
 
 def _resolve_hurdle_event(keys, short_event, long_event):
     touches_short = "60mH" in keys
-    touches_long = any(k in ("110mH", "100mH") for k in keys) or any(
-        k not in ("60mH", "110mH", "100mH") and k.startswith("H") and k[1:].isdigit() and int(k[1:]) >= 6
-        for k in keys
-    )
+    # find every hurdle NUMBER mentioned anywhere in each key, including
+    # intervals like "H8-H9" or "H4-H7" (not just single hurdles like "H8")
+    hurdle_numbers = []
+    for k in keys:
+        hurdle_numbers.extend(int(n) for n in re.findall(r"H(\d+)", k))
+    touches_long = any(k in ("110mH", "100mH") for k in keys) or any(n >= 6 for n in hurdle_numbers)
     if touches_short and touches_long:
         return None  # conflicting, caller must bridge
     return short_event if touches_short else long_event  # default: long (richer) if neither forces it
