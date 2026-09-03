@@ -48,47 +48,32 @@ function buildRequestSprintFourHundred(taggedTarget, inputRows) {
 
 /**
  * Short Hurdles: EVERY entry (60mH, 110mH/100mH, Hurdle 1-10, every interval)
- * can be either input or target, in any combination. Which underlying
- * dataset actually gets queried is resolved from the FULL set of keys
- * involved (target + all inputs):
- *   - touches "60mH"          -> forces the 60H dataset (only H1-H5 exist there)
- *   - touches Hurdle 6-10 / "110mH" or "100mH" -> forces the long dataset
- *   - only Hurdle 1-5 / their intervals, no race total -> defaults to the
- *     long dataset (richer data), since the values are equivalent either way
- * Mixing "60mH" with anything only the long race has is rejected: there's no
- * single race that has both.
+ * can be either input or target, in any combination -- including connecting
+ * the two races' own FINAL TIMES to each other (e.g. "60mH" time predicting
+ * "110mH" time). All the logic (native prediction, or a two-hop bridge via a
+ * shared hurdle when the input and target belong to different races) now
+ * lives server-side in /predict_short_hurdles/, so the frontend just strips
+ * the tags and passes the raw keys through.
  */
 function buildRequestShortHurdles(tabKey, taggedTarget, inputRows) {
-  const tabDef = TABS[tabKey];
   const targetEntry = findEntry(tabKey, taggedTarget);
   if (!targetEntry || !targetEntry.target) return { error: 'Pick a valid target.' };
+  const sex = tabKey === 'short_hurdles_m' ? 'm' : 'w';
 
-  const toColumn = (key) => (key === '60mH' || key === '110mH') ? 'Official Time' : key;
-  const { key: targetKeyRaw } = untag(taggedTarget);
-  const targetCol = toColumn(targetKeyRaw);
-
-  const allRawKeys = [targetKeyRaw, ...inputRows.map(r => untag(r.taggedValue).key)];
-  const touchesShort = allRawKeys.includes('60mH');
-  const touchesLong = allRawKeys.includes('110mH') || allRawKeys.some(k => /^H([6-9]|10)(-|$)/.test(k) || /(-H([6-9]|10))/.test(k));
-  if (touchesShort && touchesLong) {
-    return { error: '"60mH" and Hurdle 6-10 (or the long race) come from different races and can\'t be combined.' };
-  }
-  const event = touchesShort ? tabDef.csvEvent.short : tabDef.csvEvent.long;
-
-  const nativeInput = {};
+  const { key: targetKey } = untag(taggedTarget);
+  const rawInput = {};
   for (const row of inputRows) {
-    const { key: inKey } = untag(row.taggedValue);
-    const col = toColumn(inKey);
-    if (col === targetCol) return { error: 'The target cannot also be one of the inputs.' };
-    nativeInput[col] = row.value;
+    const { key } = untag(row.taggedValue);
+    if (key === targetKey) return { error: 'The target cannot also be one of the inputs.' };
+    rawInput[key] = row.value;
   }
-  if (Object.keys(nativeInput).length === 0) return { error: 'Add at least one input.' };
+  if (Object.keys(rawInput).length === 0) return { error: 'Add at least one input.' };
 
   return {
-    endpoint: 'event',
-    url: `${API_BASE}/predict_event/`,
-    payload: { event, input: nativeInput, target_column: targetCol },
-    targetLabel: targetEntry.label, targetKey: targetCol,
+    endpoint: 'short_hurdles',
+    url: `${API_BASE}/predict_short_hurdles/`,
+    payload: { sex, input: rawInput, target: targetKey },
+    targetLabel: targetEntry.label, targetKey,
   };
 }
 
