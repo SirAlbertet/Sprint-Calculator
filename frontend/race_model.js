@@ -91,6 +91,9 @@
   }
   // Athlete-type table row for target j from known event i (time t): one value per athlete type,
   // interpolated between performance levels. null if the pair has no table.
+  // weight of the world-class adjustments: 0 up to 1050 World Athletics points, 1 from 1300,
+  // with a smooth (S-shaped) transition so predictions never bend abruptly
+  function eliteW(P) { const x = Math.max(0, Math.min(1, (P - 1050) / 250)); return x * x * (3 - 2 * x); }
   function typeRow(sex, page, j, i, t) {
     const T = M.types && M.types[page];
     const tab = T && T[sex] && T[sex][j + '|' + i];
@@ -190,12 +193,12 @@
     }
     // World-class level (above ~1100 World Athletics points our race data gets thin and comes mostly from
     // secondary races): for LONGER distances move smoothly towards the World Athletics equivalence, which
-    // is built from elite performances, the athlete-type adjustment is applied on top. 75% weight from 1250 points.
-    // Shorter distances keep the data model: world-class distance runners rarely race (or train for) the
-    // sprints, so equal points would make them far too fast there.
-    if (U.length === 1 && M.dist[j] > M.dist[U[0]] && M[sex].wa[EVENTS[j]] && M[sex].wa[EVENTS[U[0]]]) {
+    // is built from elite performances, the athlete-type adjustment is applied on top. 75% weight from 1300 points.
+    // Only between endurance events (1500m and up): from 400m/800m, or towards them, equal points would be
+    // far too fast (sprinters rarely race the 1500m, distance runners rarely race the 400m).
+    if (U.length === 1 && M.dist[j] > M.dist[U[0]] && M.dist[U[0]] >= 1500 && M[sex].wa[EVENTS[j]] && M[sex].wa[EVENTS[U[0]]]) {
       const Pin = waPoints(sex, EVENTS[U[0]], inputs[U[0]]);
-      const w = 0.75 * Math.max(0, Math.min(1, (Pin - 1100) / 150));   // the data keeps a 25% say
+      const w = 0.75 * eliteW(Pin);   // the data keeps a 25% say
       if (w > 0) {
         const waBase = waLogt(sex, EVENTS[j], Pin);
         res.logt = (1 - w) * res.logt + w * waBase; res.elite = w;
@@ -215,18 +218,43 @@
       }
       if (row) {
         // World-class level (above ~1100 World Athletics points, beyond almost all athletes in our data),
-        // phased in up to 1250 points; no effect for club and national-level athletes:
-        // 1) athletes race and train for all neighbouring events, so profiles are closer: type effect halved;
+        // phased in smoothly from 1050 to 1300 points; no effect for club and national-level athletes:
+        // 1) between endurance events (1500m+) athletes race and train for all of them, so profiles are
+        //    closer: type effect halved;
         // 2) a "pure j" runner's best event is j, so at that mark j reaches at least the same
         //    World Athletics points as the known time.
         const kj = T.events.indexOf(EVENTS[j]), Pin = waPoints(sex, EVENTS[i], t);
-        const w = Math.max(0, Math.min(1, (Pin - 1100) / 150));
+        const w = eliteW(Pin);
         if (w > 0) {
-          row = row.map(v => v * (1 - 0.5 * w));
+          if (M.dist[i] >= 1500 && M.dist[j] >= 1500) row = row.map(v => v * (1 - 0.5 * w));
           if (kj >= 0) { const need = waLogt(sex, EVENTS[j], Pin) - res.logt; if (row[kj] > need) row[kj] -= w * (row[kj] - need); }
         }
         const sh = interpPos(T.pos, row, opts.p);
         res.specShift = sh; res.logt += sh;
+      }
+    }
+    // Consistency at world-class level between endurance events (1500m and up): predicting a SHORTER
+    // distance must invert the prediction in the other direction (if 7:17 for 3000m gives 26:00 for
+    // 10K, then 26:00 must give back 7:17), with the same athlete profile. Phased in from 1050 to
+    // 1300 points like the rest of the world-class adjustments; club and national level keep the data.
+    if (U.length === 1 && !(opts && opts._inv) && M.dist[j] < M.dist[U[0]] && M.dist[j] >= 1500 && M[sex].wa[EVENTS[U[0]]]) {
+      const i = U[0], Pin = waPoints(sex, EVENTS[i], inputs[i]);
+      const w = eliteW(Pin);
+      if (w > 0) {
+        const o2 = Object.assign({}, opts || {}, { _inv: true }); delete o2._outs;
+        const target = Math.log(inputs[i]);
+        // forward prediction exactly as the page shows it (same list of events, so the same pace smoothing)
+        const outs = opts && opts._outs ? Array.from(new Set(opts._outs.concat([EVENTS[i]]))).filter(e => e !== 'Mile' && e !== '600') : null;
+        const fwd = x => {
+          if (outs) { const A = predictAll(sex, { [EVENTS[j]]: Math.exp(x) }, outs, o2); return A[EVENTS[i]] ? Math.log(A[EVENTS[i]].t) : null; }
+          const r = predictIdx(sex, { [j]: Math.exp(x) }, i, o2); return r ? r.logt : null;
+        };
+        let lo = res.logt - 0.2, hi = res.logt + 0.2;
+        const flo = fwd(lo), fhi = fwd(hi);
+        if (flo !== null && fhi !== null && flo <= target && fhi >= target) {
+          for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; if (fwd(mid) < target) lo = mid; else hi = mid; }
+          res.logt = (1 - w) * res.logt + w * (lo + hi) / 2; res.inverted = w;
+        }
       }
     }
     return res;
@@ -287,7 +315,8 @@
     const DISTS = { '600': 600 };
     EVENTS.forEach((e, i) => { DISTS[e] = M.dist[i]; });
     const res = {};
-    eventNames.forEach(e => { res[e] = inputsByName[e] !== undefined ? { t: inputsByName[e], given: true } : predict(sex, inputsByName, e, opts); });
+    const optsAll = Object.assign({}, opts || {}, { _outs: eventNames });
+    eventNames.forEach(e => { res[e] = inputsByName[e] !== undefined ? { t: inputsByName[e], given: true } : predict(sex, inputsByName, e, optsAll); });
     const pts = eventNames.filter(e => res[e]).map(e => {
       const r = res[e];
       const w = r.given ? 1e6 : 1 / Math.pow(Math.log(r.hi50 / r.lo50) + 0.005, 2);
