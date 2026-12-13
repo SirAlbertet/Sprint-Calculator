@@ -63,76 +63,51 @@ const HEADLINE_DISTANCES = [100, 200, 400];
 const SPRINT_200_SPLIT_RELABEL = [150, 180];
 const SPRINT_200_SPLIT_DUPLICATE = [100];
 
+// Option groups shown in the dropdowns, so it is always clear WHERE a time comes from:
+// a full race/effort, or a split recorded inside a 100m, 200m or 400m race.
+const SPRINT_GROUPS = {
+  race: 'Race times (full efforts)',
+  in100: 'Splits inside a 100m race',
+  in200: 'Splits inside a 200m race',
+  in400: 'Splits inside a 400m race',
+};
+const SPRINT_GROUP_ORDER = ['race', 'in100', 'in200', 'in400'];
+// columns of the 200m csv (everything else on the sprint side comes from the 100m csv)
+const FROM_200_POINTS = [150, 180, 220];
+const FROM_200_INTERVALS = ['50-100', '100-150', '150-200', '180-200', '50-150', '100-200'];
+
 function buildSprintFourHundredEntries() {
-  const sprintSet = new Set(SPRINT_POINTS);
   const entries = [];
+  const add = (e) => entries.push(Object.assign({ target: true, bold: false }, e));
 
-  // -- points --
-  SPRINT_POINTS.forEach(d => {
-    const label = SPRINT_200_SPLIT_RELABEL.includes(d) ? `${d}m (split 200m)` : `${d}m`;
-    entries.push({
-      value: `sprint::${d}m`, label, kind: 'point', dist: d,
-      target: true, bold: HEADLINE_DISTANCES.includes(d),
-    });
-    if (SPRINT_200_SPLIT_DUPLICATE.includes(d)) {
-      // the 200m csv's own internal touchdown at this distance ("100m*"),
-      // distinct from the standalone 100m race above
-      entries.push({
-        value: `sprint::${d}m*`, label: `${d}m (split 200m)`, kind: 'point', dist: d,
-        target: true, bold: false,
-      });
-    }
-  });
-  FOUR_HUNDRED_POINTS.forEach(d => {
-    const label = d === 400 ? '400m' : `${d}m (split 400m)`;
-    entries.push({
-      value: `four_hundred::${d}m`, label, kind: 'point', dist: d,
-      target: true, bold: d === 400,
-    });
-    if (FOUR_HUNDRED_ONLY.includes(d)) {
-      // synthetic standalone-style bridge entry -- now a valid TARGET too,
-      // not just an input (bridged via BRIDGE_400_ADJUSTMENTS either way)
-      entries.push({
-        value: `bridge400::${d}m`, label: `${d}m`, kind: 'point', dist: d,
-        target: true, bold: false,
-      });
-    }
-  });
+  // -- full races / efforts --
+  // a split inside a 100m race is run flat out from the blocks, so it counts as a full effort
+  // over that distance (10m ... 90m, plus 120m running through the finish)
+  SPRINT_POINTS.filter(d => d < 100 || d === 120).forEach(d => add({ value: `sprint::${d}m`, label: `${d}m`, kind: 'point', dist: d, group: 'race' }));
+  add({ value: 'sprint::100m', label: '100m', kind: 'point', dist: 100, bold: true, group: 'race' });
+  add({ value: 'sprint::200m', label: '200m', kind: 'point', dist: 200, bold: true, group: 'race' });
+  add({ value: 'sprint::220m', label: '220m', kind: 'point', dist: 220, group: 'race' }); // 200m race, running through the finish
+  add({ value: 'four_hundred::400m', label: '400m', kind: 'point', dist: 400, bold: true, group: 'race' });
+  // distances that are not raced on their own: a flat-out effort over that distance,
+  // bridged to/from the 400m data (e.g. a 300m time trial in training)
+  FOUR_HUNDRED_ONLY.forEach(d => add({ value: `bridge400::${d}m`, label: `${d}m`, kind: 'point', dist: d, group: 'race' }));
 
-  // -- intervals (always after every point, sorted by [start,end]) --
-  // Now valid TARGETS too, same as points -- "what will my 300-350m split be"
-  // works the same way "what will my 300m split be" already did.
-  SPRINT_INTERVALS.forEach(([a, b]) => {
-    entries.push({
-      value: `sprint::${a}-${b}m`, label: `${a}-${b}m`, kind: 'interval', dist: [a, b],
-      target: true, bold: false,
-    });
-  });
-  FOUR_HUNDRED_INTERVALS.forEach(([a, b]) => {
-    const dupedInSprint = SPRINT_INTERVALS.some(([sa, sb]) => sa === a && sb === b);
-    const label = dupedInSprint ? `${a}-${b}m (split 400m)` : `${a}-${b}m`;
-    entries.push({
-      // NOTE: the 400m csv's own interval columns are named "50m-100m" (m
-      // after BOTH numbers), unlike the sprint csvs' "50-100m" (m only after
-      // the second) -- the tagged *value* must match the real column exactly.
-      value: `four_hundred::${a}m-${b}m`, label, kind: 'interval', dist: [a, b],
-      target: true, bold: false,
-    });
-  });
+  // -- segments inside a 100m race (100m csv); 100-120m left out on purpose --
+  SPRINT_INTERVALS.filter(([a, b]) => !FROM_200_INTERVALS.includes(`${a}-${b}`) && !(a === 100 && b === 120)).forEach(([a, b]) =>
+    add({ value: `sprint::${a}-${b}m`, label: `${a}–${b}m`, kind: 'interval', dist: [a, b], group: 'in100' }));
 
-  // sort: all points ascending by distance (bare before "(split 400m)" before
-  // synthetic-bare-after-native when tied -- see comparator), then all
-  // intervals ascending by [start, end].
-  const sourceRank = v => v.value.startsWith('bridge400::') ? 0 : v.value.startsWith('sprint::') ? 1 : 2;
-  entries.sort((x, y) => {
-    if (x.kind !== y.kind) return x.kind === 'point' ? -1 : 1;
-    if (x.kind === 'point') {
-      if (x.dist !== y.dist) return x.dist - y.dist;
-      return sourceRank(x) - sourceRank(y);
-    }
-    if (x.dist[0] !== y.dist[0]) return x.dist[0] - y.dist[0];
-    return x.dist[1] - y.dist[1];
-  });
+  // -- splits inside a 200m race (200m csv) --
+  add({ value: 'sprint::100m*', label: '100m split', kind: 'point', dist: 100, group: 'in200' });
+  FROM_200_POINTS.filter(d => d !== 220).forEach(d => add({ value: `sprint::${d}m`, label: `${d}m split`, kind: 'point', dist: d, group: 'in200' }));
+  SPRINT_INTERVALS.filter(([a, b]) => FROM_200_INTERVALS.includes(`${a}-${b}`)).forEach(([a, b]) =>
+    add({ value: `sprint::${a}-${b}m`, label: `${a}–${b}m segment`, kind: 'interval', dist: [a, b], group: 'in200' }));
+
+  // -- splits inside a 400m race (400m csv); note its interval columns are "50m-100m" --
+  FOUR_HUNDRED_POINTS.filter(d => d < 400).forEach(d => add({ value: `four_hundred::${d}m`, label: `${d}m split`, kind: 'point', dist: d, group: 'in400' }));
+  FOUR_HUNDRED_INTERVALS.forEach(([a, b]) => add({ value: `four_hundred::${a}m-${b}m`, label: `${a}–${b}m segment`, kind: 'interval', dist: [a, b], group: 'in400' }));
+
+  const key = (e) => [SPRINT_GROUP_ORDER.indexOf(e.group), e.kind === 'point' ? 0 : 1, e.kind === 'point' ? e.dist : e.dist[0], e.kind === 'point' ? 0 : e.dist[1]];
+  entries.sort((x, y) => { const a = key(x), b = key(y); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });
   return entries;
 }
 
@@ -219,7 +194,7 @@ const MODE_GROUPS = [
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    BRIDGE_400_ADJUSTMENTS, hurdleLabel, TABS, MODE_GROUPS,
+    BRIDGE_400_ADJUSTMENTS, hurdleLabel, TABS, MODE_GROUPS, SPRINT_GROUPS,
     SPRINT_POINTS, FOUR_HUNDRED_POINTS, FOUR_HUNDRED_ONLY, HEADLINE_DISTANCES,
   };
 }

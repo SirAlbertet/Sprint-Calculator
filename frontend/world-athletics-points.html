@@ -164,7 +164,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media(max-width:600px){.grid-2{grid-template-columns:1fr;}}
 
   </style>
+  <link rel="stylesheet" href="site.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "World Athletics Points Calculator", "url": "https://sprintcalculator.com/world-athletics-points.html", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="nav.css">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -174,21 +176,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="nav-links">
     <div class="nav-dropdown">
       <a href="index.html" class="nav-dropdown-trigger active">Calculators</a>
-      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
-        <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
-        <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
-        <a href="percentiles.html" class="nav-dropdown-item">Percentiles</a>
-        <a href="world-athletics-points.html" class="nav-dropdown-item active">World Athletics Points</a>
-        <a href="combined-events-calculator.html" class="nav-dropdown-item">Decathlon &amp; Heptathlon</a>
+      <div class="nav-dropdown-menu nav-mega-wrap"><div class="nav-dropdown-menu-inner nav-mega">
+        <div class="nav-mega-label">Race time calculators</div>
+        <div class="nav-mega-featured">
+          <a href="index.html" class="nav-mega-card"><b>Sprint</b><small>100m – 400m</small></a>
+          <a href="middle-distance-calculator.html" class="nav-mega-card"><b>Middle Distance</b><small>400m – 3000m</small></a>
+          <a href="long-distance-calculator.html" class="nav-mega-card"><b>Long Distance</b><small>3000m – Marathon</small></a>
+        </div>
+        <div class="nav-mega-label more">More tools</div>
+        <div class="nav-mega-list">
+          <a href="conditions_converter.html" class="nav-mega-item"><b>Race Conditions Converter</b><small>Wind &amp; altitude adjusted times</small></a>
+          <a href="percentiles.html" class="nav-mega-item"><b>Percentiles</b><small>How your times rank</small></a>
+          <a href="world-athletics-points.html" class="nav-mega-item active"><b>World Athletics Points</b><small>Score any mark (2025 tables)</small></a>
+          <a href="combined-events-calculator.html" class="nav-mega-item"><b>Decathlon &amp; Heptathlon</b><small>Combined events scores</small></a>
+        </div>
       </div></div>
     </div>
     <div class="nav-dropdown">
       <a href="gear.html" class="nav-dropdown-trigger">Gear</a>
-      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
-        <a href="gear.html" class="nav-dropdown-item">All Gear</a>
-        <a href="gear.html#timing" class="nav-dropdown-item">Timing</a>
-        <a href="gear.html#performance-tech" class="nav-dropdown-item">Performance Tech</a>
-        <a href="gear.html#nutrition-recovery" class="nav-dropdown-item">Nutrition & Recovery</a>
+      <div class="nav-dropdown-menu nav-mega-wrap"><div class="nav-dropdown-menu-inner nav-mega nav-mega-gear">
+        <div class="nav-mega-label">Gear we recommend</div>
+        <div class="nav-mega-featured">
+          <a href="gear.html#timing" class="nav-mega-card"><b>Timing</b><small>Stopwatches &amp; watches</small></a>
+          <a href="gear.html#performance-tech" class="nav-mega-card"><b>Performance Tech</b><small>Coming soon</small></a>
+          <a href="gear.html#nutrition-recovery" class="nav-mega-card"><b>Nutrition &amp; Recovery</b><small>Supplements we use</small></a>
+        </div>
+        <a href="gear.html" class="nav-mega-all">See all gear <span>&rarr;</span></a>
       </div></div>
     </div>
     <a href="about.html" class="nav-link">About</a>
@@ -203,8 +216,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <div class="nav-mobile-menu" id="mobileMenu">
   <a href="index.html" class="nav-mobile-item active">Calculators</a>
-  <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
-  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
+  <a href="index.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator<small>100m – 400m</small></a>
+  <a href="middle-distance-calculator.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Middle Distance Calculator<small>400m – 3000m</small></a>
+  <a href="long-distance-calculator.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Long Distance Calculator<small>3000m – Marathon</small></a>
+  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Race Conditions Converter</a>
   <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
   <a href="world-athletics-points.html" class="nav-mobile-item active" style="padding-left:36px;font-weight:400;font-size:14px;">World Athletics Points</a>
   <a href="combined-events-calculator.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Decathlon &amp; Heptathlon</a>
@@ -257,7 +272,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <input id="waPoints" type="number" min="1" max="1400" step="1" placeholder="e.g. 1000">
       </div>
     </div>
-    <label class="check-row" id="waHandRow" style="display:none;"><input type="checkbox" id="waHand"> Hand-timed mark</label>
+    <div class="field" id="waHandRow" style="display:none;margin-top:10px;">
+      <label for="waTiming">Timing</label>
+      <select id="waTiming">
+        <option value="e">Electronic (fully automatic)</option>
+        <option value="h">Hand timed: +0.45s</option>
+      </select>
+    </div>
   </form>
 
   <div id="waError" class="error" style="display:none;"></div>
@@ -269,6 +290,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="result-sub" id="waResultSub"></div>
     </div>
   </div>
+
+  <div class="result-actions" id="waActions" style="display:none;"><button type="button" class="copy-link-btn" id="waCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button></div>
 
   <div id="waEquiv" class="eq-wrap" style="display:none;">
     <div class="eq-title" id="waEquivTitle">Equivalent marks</div>
@@ -289,7 +312,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <p>The official rule is that the lower score applies. For example, if the table lists one time for 1001 points and a slower one for 1000 points, any time in between scores 1000.</p>
 
   <h3>How do I score a hand-timed mark?</h3>
-  <p>Tick <em>Hand-timed mark</em>. As the tables specify, 0.24 seconds is added for sprints and hurdles up to 200m, and 0.14 seconds for the 300m, 400m and 400m hurdles, before the time is scored.</p>
+  <p>Choose "Hand timed" and we add 0.45 seconds before looking up the points. A stopwatch usually starts late and stops early compared with fully automatic timing, and it skips the reaction time, so a hand time is clearly faster than the electronic time of the same run. 0.45 seconds is the same conversion our <a href="index.html">sprint calculator</a> uses.</p>
 
   <h3>Is this the same as my World Ranking score?</h3>
   <p>Not exactly. In the World Rankings, the points from these tables are the <em>result score</em>. World Athletics then adds a placing score that depends on your finishing position and the level of the competition, and applies modifications such as wind in the sprints, short hurdles and horizontal jumps. This calculator shows the pure table score.</p>
@@ -307,8 +330,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="section-tag">More Tools</div>
   <h2>Other Calculators</h2>
   <p><a href="index.html">Sprint Calculator</a>: predict your 10m to 400m and hurdles times from real race data.<br>
+  <a href="middle-distance-calculator.html">Middle Distance Calculator</a>: predict your 400m, 800m, 1500m, mile and 3000m.<br>
+  <a href="long-distance-calculator.html">Long Distance Calculator</a>: predict your 3000m, 5K, 10K, half marathon and marathon.<br>
   <a href="combined-events-calculator.html">Decathlon &amp; Heptathlon Calculator</a>: score every event of a combined events competition.<br>
-  <a href="conditions_converter.html">Conditions Converter</a>: adjust 100m and 200m times for wind, altitude, temperature and lane.<br>
+  <a href="conditions_converter.html">Race Conditions Converter</a>: adjust 100m and 200m times for wind, altitude, temperature and lane.<br>
   <a href="percentiles.html">Percentiles</a>: see how your marks and splits rank against our race database.</p>
 </div>
 

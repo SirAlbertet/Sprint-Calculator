@@ -282,9 +282,10 @@ SPRINT_CSV_PATHS = ["100m_splits_data.csv", "200m_splits_data.csv"]
 SPRINT_XGB_PARAMS = {"100m": xgb_params_100m, "200m": xgb_params_200m}  # for the direct hop1 call
 
 
-def _untag_bridge(tagged_dict):
+def _untag_bridge(tagged_dict, return_bridged=False):
     """{'sprint::60m': 8.5, 'four_hundred::300m': 32.0} -> (sprint_native, fourhundred_native)"""
     sprint_native, fourhundred_native = {}, {}
+    bridged_keys = []
     for key, value in tagged_dict.items():
         if "::" not in key:
             raise HTTPException(status_code=400, detail=f"'{key}' must be tagged as 'sprint::X' or 'four_hundred::X'.")
@@ -293,8 +294,18 @@ def _untag_bridge(tagged_dict):
             sprint_native[col] = value
         elif source == "four_hundred":
             fourhundred_native[col] = value
+        elif source == "bridge400":
+            # "as if run as its own race" value for a distance that only exists as a
+            # 400m split (150/180/250/300/350m): convert straight to the 400m scale.
+            adj = BRIDGES["400m"]["adjustments"]
+            if col not in adj:
+                raise HTTPException(status_code=400, detail=f"'{col}' cannot be bridged.")
+            fourhundred_native.setdefault(col, value + adj[col])
+            bridged_keys.append(col)
         else:
             raise HTTPException(status_code=400, detail=f"Unknown source '{source}' in '{key}'.")
+    if return_bridged:
+        return sprint_native, fourhundred_native, bridged_keys
     return sprint_native, fourhundred_native
 
 
@@ -325,19 +336,30 @@ def predict_100_200_400(tagged_input: dict, tagged_target: str):
     if "::" not in tagged_target:
         raise HTTPException(status_code=400, detail="target must be tagged as 'sprint::X' or 'four_hundred::X'.")
     target_source, target_col = tagged_target.split("::", 1)
-    if target_source not in ("sprint", "four_hundred"):
+    if target_source not in ("sprint", "four_hundred", "bridge400"):
         raise HTTPException(status_code=400, detail=f"Unknown target source '{target_source}'.")
 
-    sprint_native, fourhundred_native = _untag_bridge(tagged_input)
+    sprint_native, fourhundred_native, bridged_keys = _untag_bridge(tagged_input, return_bridged=True)
     bridge = BRIDGES["400m"]
     adjustments = bridge["adjustments"]  # {"100m":0.98, "200m":1.19, "250m":1.08, "300m":0.83, "350m":0.44}
     adjustment_mae = bridge.get("adjustment_mae", {})
 
-    if target_source == "four_hundred":
+    if target_source == "bridge400":
+        # full-effort time over a distance that only exists as a 400m split:
+        # predict the 400m split, then convert it back to a standalone effort
+        if target_col not in adjustments:
+            raise HTTPException(status_code=400, detail=f"'{target_col}' cannot be bridged.")
+        if target_col in fourhundred_native:
+            raise HTTPException(status_code=400, detail="The target cannot also be one of the inputs.")
+        pred, mae = _bridge_into_four_hundred(sprint_native, fourhundred_native, target_col, adjustments, adjustment_mae)
+        pred, mae = pred - adjustments[target_col], mae + adjustment_mae.get(target_col, 0.0)
+    elif target_source == "four_hundred":
         pred, mae = _bridge_into_four_hundred(sprint_native, fourhundred_native, target_col, adjustments, adjustment_mae)
     else:
         pred, mae = _bridge_into_sprint(sprint_native, fourhundred_native, target_col, adjustments)
 
+    # full-effort inputs carry the uncertainty of their standalone<->split conversion
+    mae += sum(adjustment_mae.get(k, 0.0) for k in bridged_keys)
     warning_msg, warning_level = _reliability_warning(pred, mae)
     return {
         "prediction": float(pred),
@@ -351,12 +373,26 @@ def _bridge_into_four_hundred(sprint_native, fourhundred_native, target_col, adj
     if target_col not in EVENT_CONFIG["400m"]["points"]:
         raise HTTPException(status_code=400, detail=f"'{target_col}' is not a valid 400m column.")
 
+    sprint_native = dict(sprint_native)
     native_input = dict(fourhundred_native)
     extra_mae = 0.0
 
+    # Old frontends tag the synthetic standalone 250/300/350m as "sprint::X", but those
+    # are not real sprint-csv columns: move them to the 400m scale first (same fix as
+    # _bridge_into_sprint). Sending them to the sprint engine caused the
+    # "at least one array or dtype is required" crash with 2+ inputs.
+    for fake_key in [k for k in sprint_native if k in adjustments and k not in SPRINT_REAL_COLUMNS_BRIDGEABLE]:
+        native_input.setdefault(fake_key, sprint_native.pop(fake_key) + adjustments[fake_key])
+        extra_mae += adjustment_mae.get(fake_key, 0.0)
+
     if sprint_native:
         direct_keys = [k for k in sprint_native if k in adjustments]
-        if len(sprint_native) == 1 and direct_keys:
+        if "200m" in sprint_native:
+            # a real 200m is the best possible bridge point -- use it directly (asking the
+            # sprint engine to "predict" 200m from inputs that include 200m used to crash)
+            native_input.setdefault("200m", sprint_native["200m"] + adjustments["200m"])
+            extra_mae += adjustment_mae.get("200m", 0.0)
+        elif len(sprint_native) == 1 and direct_keys:
             # single distance that's already a validated bridge point -- direct hop
             k = direct_keys[0]
             native_input.setdefault(k, sprint_native[k] + adjustments[k])

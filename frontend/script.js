@@ -23,14 +23,12 @@ function buildRequestSprintFourHundred(taggedTarget, inputRows) {
   const targetEntry = findEntry('100-200-400', taggedTarget);
   if (!targetEntry || !targetEntry.target) return { error: 'Pick a valid target.' };
   const { source: targetSource, key: targetKey } = untag(taggedTarget);
-  const backendTargetSource = targetSource === 'bridge400' ? 'sprint' : targetSource;
-  const backendTarget = `${backendTargetSource}::${targetKey}`;
+  const backendTarget = `${targetSource}::${targetKey}`;
 
   const taggedInput = {};
   for (const row of inputRows) {
     const { source: inSource, key: inKey } = untag(row.taggedValue);
-    const backendSource = inSource === 'bridge400' ? 'sprint' : inSource;
-    const backendKey = `${backendSource}::${inKey}`;
+    const backendKey = `${inSource}::${inKey}`;
     if (backendKey === backendTarget) {
       return { error: 'The target cannot also be one of the inputs.' };
     }
@@ -170,16 +168,25 @@ function renderTabs() {
   }
 }
 
-function buildTargetSelect() {
-  const select = document.getElementById('targetColumn');
+// Fill a <select> with entries, grouped in <optgroup>s when the tab defines groups
+function fillEntrySelect(select, entries) {
   select.innerHTML = '';
-  TABS[activeTab].entries.filter(e => e.target).forEach(e => {
+  let og = null, cur = null;
+  entries.forEach(e => {
     const opt = document.createElement('option');
     opt.value = e.value;
     opt.textContent = e.label;
     if (e.bold) opt.style.fontWeight = '700';
-    select.appendChild(opt);
+    if (e.group && typeof SPRINT_GROUPS !== 'undefined') {
+      if (e.group !== cur) { og = document.createElement('optgroup'); og.label = SPRINT_GROUPS[e.group]; select.appendChild(og); cur = e.group; }
+      og.appendChild(opt);
+    } else select.appendChild(opt);
   });
+}
+
+function buildTargetSelect() {
+  const select = document.getElementById('targetColumn');
+  fillEntrySelect(select, TABS[activeTab].entries.filter(e => e.target));
   select.value = TABS[activeTab].defaultTarget;
   updateTargetTimingState();
 }
@@ -194,16 +201,9 @@ function updateTargetTimingState() {
 }
 
 function buildInputSelect(select) {
-  select.innerHTML = '';
-  TABS[activeTab].entries.forEach(e => {
-    // Everything is a valid input candidate now -- 60mH/110mH/400mH included,
-    // so e.g. "input=60mH, target=Hurdle 3" works just like the reverse.
-    const opt = document.createElement('option');
-    opt.value = e.value;
-    opt.textContent = e.label;
-    if (e.bold) opt.style.fontWeight = '700';
-    select.appendChild(opt);
-  });
+  // Everything is a valid input candidate -- 60mH/110mH/400mH included,
+  // so e.g. "input=60mH, target=Hurdle 3" works just like the reverse.
+  fillEntrySelect(select, TABS[activeTab].entries);
 }
 
 function onTabChanged() {

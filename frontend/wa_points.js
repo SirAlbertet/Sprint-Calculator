@@ -15,6 +15,8 @@
          sh: ['60m', '200m sh', '400m sh', '800m sh', '1500m sh', 'Mile sh', '3000m sh', '60mH', 'HJ', 'PV', 'LJ', 'TJ', 'SP'] },
   };
   // Hand times (from the tables' introduction): sprints and hurdles up to 200m +0.24s; 300m, 400m and 400mH +0.14s
+  // In training the watch usually starts on the athlete's first movement: +0.45s (same as our sprint calculator)
+  const TRAINING_HAND = 45; // site-wide hand-time conversion (+0.45s)
   const HAND = { '50m': 24, '55m': 24, '60m': 24, '100m': 24, '200m': 24, '200m sh': 24,
     '50mH': 24, '55mH': 24, '60mH': 24, '100mH': 24, '110mH': 24,
     '300m': 14, '300m sh': 14, '400m': 14, '400m sh': 14, '300mH': 14, '400mH': 14 };
@@ -152,7 +154,7 @@
     $('waMarkLabel').textContent = ev.unit === 'm' ? 'Mark (metres)' : ev.unit === 'pts' ? 'Score (points)' : 'Time';
     const hand = HAND[ev.code] && state.mode === 'mark';
     $('waHandRow').style.display = hand ? 'flex' : 'none';
-    if (!hand) $('waHand').checked = false;
+    if (!hand) $('waTiming').value = 'e';
     calc();
   }
 
@@ -168,7 +170,11 @@
       let h = parseMark(raw, ev);
       if (h === null) { err.textContent = ev.unit === 's' ? 'Enter a time like 10.85, 1:52.40 or 2:45:10.' : 'Enter a number like ' + placeholder(ev).replace('e.g. ', '') + '.'; err.style.display = 'block'; return showEmpty(); }
       let note = '';
-      if ($('waHand').checked && HAND[ev.code]) { h += HAND[ev.code]; note = ` (hand time +${(HAND[ev.code] / 100).toFixed(2)}s)`; }
+      const tm = $('waTiming').value;
+      if (tm !== 'e' && HAND[ev.code]) {
+        const add = TRAINING_HAND;
+        h += add; note = ` (hand time +${(add / 100).toFixed(2)}s)`;
+      }
       pts = pointsFor(ev, h);
       label = `${sexName()} ${ev.name}${ev.venue === 'sh' ? ' (short track)' : ''} · ${raw.trim()}${note}`;
       $('waResultBig').textContent = pts;
@@ -187,12 +193,14 @@
     }
     $('waResultLabel').textContent = label;
     $('waResult').style.display = 'block';
+    $('waActions').style.display = 'flex';
+    save();
     renderEquiv(pts, ev);
   }
 
   function sexName() { return state.sex === 'M' ? "Men's" : "Women's"; }
 
-  function showEmpty() { $('waResult').style.display = 'none'; $('waEquiv').style.display = 'none'; }
+  function showEmpty() { $('waResult').style.display = 'none'; $('waEquiv').style.display = 'none'; $('waActions').style.display = 'none'; save(); }
 
   function renderEquiv(pts, cur) {
     const box = $('waEquiv');
@@ -216,6 +224,34 @@
     onEventChange();
   }
 
+  // ---------- remember the last inputs (this browser only) ----------
+  const STORE = 'sc:' + location.pathname;
+  function save() {
+    if (!state.data) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ sex: state.sex, venue: state.venue, mode: state.mode, event: $('waEvent').value,
+        mark: $('waMark').value, points: $('waPoints').value, timing: $('waTiming').value }));
+    } catch (e) { /* storage unavailable */ }
+  }
+  function loadSaved() { try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; } }
+
+  // ---------- shareable link ----------
+  function shareUrl() {
+    const p = new URLSearchParams();
+    if (state.sex === 'W') p.set('sex', 'W');
+    if (state.venue === 'sh') p.set('venue', 'sh');
+    p.set('event', $('waEvent').value);
+    if (state.mode === 'points') p.set('points', $('waPoints').value);
+    else { p.set('mark', $('waMark').value.trim()); if ($('waTiming').value !== 'e') p.set('timing', $('waTiming').value); }
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+  function copyLink(btn) {
+    const url = shareUrl();
+    const done = () => { btn.classList.add('done'); btn.lastChild.textContent = 'Link copied'; setTimeout(() => { btn.classList.remove('done'); btn.lastChild.textContent = 'Copy link'; }, 1800); };
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ } ta.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+  }
+
   function init() {
     $('waModeNav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mode); });
     $('waSexNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.sex = b.dataset.sex; setActive($('waSexNav'), 'sex', state.sex); fillEvents(); });
@@ -223,17 +259,27 @@
     $('waEvent').addEventListener('change', onEventChange);
     $('waMark').addEventListener('input', calc);
     $('waPoints').addEventListener('input', calc);
-    $('waHand').addEventListener('change', calc);
+    $('waTiming').addEventListener('change', calc);
     $('waForm').addEventListener('submit', e => { e.preventDefault(); calc(); });
+    $('waCopy').addEventListener('click', e => copyLink(e.currentTarget));
 
     fetch(DATA_URL).then(r => r.json()).then(raw => {
       state.data = decode(raw);
-      // optional deep link: ?sex=W&event=400mH&mark=54.20
+      // deep link (?sex=W&event=400mH&mark=54.20) or, without one, the last inputs used here
       const q = new URLSearchParams(location.search);
-      if (q.get('sex') === 'W') { state.sex = 'W'; setActive($('waSexNav'), 'sex', 'W'); }
-      if (q.get('venue') === 'sh') { state.venue = 'sh'; setActive($('waVenueNav'), 'venue', 'sh'); }
-      fillEvents(q.get('event') || '100m');
-      if (q.get('mark')) { $('waMark').value = q.get('mark'); calc(); }
+      const hasLink = q.get('event') || q.get('mark') || q.get('points');
+      const sv = hasLink ? null : loadSaved();
+      const get = (k) => hasLink ? q.get(k) : (sv ? sv[k] : null);
+      if (get('sex') === 'W') { state.sex = 'W'; setActive($('waSexNav'), 'sex', 'W'); }
+      if (get('venue') === 'sh') { state.venue = 'sh'; setActive($('waVenueNav'), 'venue', 'sh'); }
+      fillEvents(get('event') || '100m');
+      const pts = hasLink ? q.get('points') : (sv && sv.mode === 'points' ? sv.points : null);
+      if (pts) { $('waPoints').value = pts; setMode('points'); }
+      else if (get('mark')) {
+        $('waMark').value = get('mark');
+        if (get('timing') && HAND[$('waEvent').value]) $('waTiming').value = get('timing') === 'e' ? 'e' : 'h';
+        calc();
+      }
       $('waLoading').style.display = 'none';
       $('waForm').style.display = 'block';
     }).catch(() => {

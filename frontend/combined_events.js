@@ -3,7 +3,7 @@
 //   track:  P = a * (b - T)^c   (T in seconds)
 //   jumps:  P = a * (M - b)^c   (M in centimetres)
 //   throws: P = a * (D - b)^c   (D in metres)
-// Points are rounded DOWN. Manual (hand) times: add 0.24s below 400m, 0.14s for 400m.
+// Points are rounded DOWN. Electronic times only.
 
 (function () {
   // [a, b, c, kind, handAdjustHundredths]
@@ -51,11 +51,12 @@
   }
 
   // h = performance in hundredths (seconds or metres); returns integer points
+  const HAND_ADD = 45;
   function score(sex, ev, h, hand) {
     const [a, b, c, kind, adj] = C[sex][ev];
     const B = Math.round(b * 100);
     let x;
-    if (kind === 't') x = (B - (h + (hand ? adj : 0))) / 100;
+    if (kind === 't') x = (B - (h + (hand ? HAND_ADD : 0))) / 100;
     else if (kind === 'j') x = h - b;           // centimetres
     else x = (h - B) / 100;                      // metres
     if (!(x > 0)) return 0;
@@ -74,12 +75,11 @@
         body.appendChild(tr);
       }
       day.forEach(ev => {
-        const kind = C[f.sex][ev][3], hand = C[f.sex][ev][4] > 0;
+        const kind = C[f.sex][ev][3];
         const tr = document.createElement('tr');
         tr.dataset.ev = ev;
         tr.innerHTML = `<td class="ce-ev">${NAMES[ev]}<span class="ce-unit">${kind === 't' ? 'time' : 'metres'}</span></td>
           <td><input type="text" inputmode="decimal" autocomplete="off" placeholder="${EXAMPLES[ev]}" aria-label="${NAMES[ev]} mark"></td>
-          <td class="ce-hand">${hand ? '<label title="Hand timing (+' + (C[f.sex][ev][4] / 100).toFixed(2) + 's)"><input type="checkbox"> hand</label>' : ''}</td>
           <td class="ce-pts">—</td>`;
         body.appendChild(tr);
       });
@@ -95,14 +95,13 @@
     $('ceRows').querySelectorAll('tr[data-ev]').forEach(tr => {
       const ev = tr.dataset.ev, kind = C[f.sex][ev][3];
       const inp = tr.querySelector('input[type=text]');
-      const hand = tr.querySelector('input[type=checkbox]');
       const cell = tr.querySelector('.ce-pts');
       const raw = inp.value;
       if (!raw.trim()) { cell.textContent = '—'; inp.classList.remove('bad'); filledAll = false; return; }
       const h = parse(raw, kind);
       if (h === null) { cell.textContent = '?'; inp.classList.add('bad'); anyError = true; filledAll = false; return; }
       inp.classList.remove('bad');
-      const p = score(f.sex, ev, h, hand && hand.checked);
+      const p = score(f.sex, ev, h, false);
       cell.textContent = p;
       total += p; n++;
     });

@@ -1,0 +1,79 @@
+/* Shared, lightweight look for every page (no images: the track is an inline SVG) */
+
+/* --- athletics-track background --- */
+html { background: rgb(219, 234, 241); }
+body { background: transparent !important; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Cpath d='M600 120a480 480 0 0 0-480 480'/%3E%3Cpath d='M600 165a435 435 0 0 0-435 435'/%3E%3Cpath d='M600 210a390 390 0 0 0-390 390'/%3E%3Cpath d='M600 255a345 345 0 0 0-345 345'/%3E%3Cpath d='M600 300a300 300 0 0 0-300 300'/%3E%3Cpath d='M600 345a255 255 0 0 0-255 255'/%3E%3Cpath d='M600 390a210 210 0 0 0-210 210'/%3E%3C/g%3E%3C/svg%3E") no-repeat right bottom / min(70vw, 720px) auto,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Cpath d='M0 480A480 480 0 0 0 480 0'/%3E%3Cpath d='M0 435A435 435 0 0 0 435 0'/%3E%3Cpath d='M0 390A390 390 0 0 0 390 0'/%3E%3Cpath d='M0 345A345 345 0 0 0 345 0'/%3E%3Cpath d='M0 300A300 300 0 0 0 300 0'/%3E%3C/g%3E%3C/svg%3E") no-repeat left 52px / min(45vw, 460px) auto,
+    radial-gradient(1200px 600px at 85% 110%, rgba(88, 196, 243, .22), transparent 60%),
+    radial-gradient(900px 500px at -10% -10%, rgba(255, 255, 255, .55), transparent 60%);
+  opacity: .75;
+}
+
+/* --- Sprint / Middle / Long switcher --- */
+.dist-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 0 18px;
+}
+.dist-switch a {
+  display: block;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .75);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+  transition: background .15s, border-color .15s, transform .15s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+}
+.dist-switch a:hover { background: #fff; transform: translateY(-1px); }
+.dist-switch a.active { background: #fff; border-color: rgb(88, 196, 243); }
+.dist-switch b {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #1c2b35;
+  letter-spacing: .3px;
+}
+.dist-switch a.active b { color: rgb(37, 158, 210); }
+.dist-switch span { display: block; font-size: 12px; color: #666; margin-top: 1px; }
+@media (max-width: 600px) {
+  .dist-switch { gap: 6px; }
+  .dist-switch a { padding: 8px 4px; }
+  .dist-switch b { font-size: 15px; }
+  .dist-switch span { font-size: 10.5px; }
+}
+
+/* --- result actions (copy link) --- */
+.result-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.copy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 2px solid rgb(88, 196, 243);
+  color: rgb(37, 158, 210);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.copy-link-btn:hover { background: rgb(238, 246, 249); }
+.copy-link-btn.done { background: rgb(88, 196, 243); color: #fff; }
+.copy-link-btn svg { width: 14px; height: 14px; }

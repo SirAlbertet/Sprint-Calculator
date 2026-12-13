@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W5TJFTKC');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <script>
+  if (window.location.hostname === 'sprint-calculator.onrender.com') {
+    window.location.replace('https://sprintcalculator.com' + window.location.pathname);
+  }
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Long Distance Calculator: 5K, 10K, Half Marathon &amp; Marathon</title>
+  <meta name="description" content="Race time predictor for the 3000m, 5K, 10K, half marathon and marathon. Enter 1-3 recent races and your runner profile. Trained on 365,000 athlete seasons." />
+  <meta property="og:title" content="Long Distance Calculator: 5K, 10K, Half Marathon &amp; Marathon" />
+  <meta property="og:description" content="Race time predictor for the 3000m, 5K, 10K, half marathon and marathon. Enter 1-3 recent races and your runner profile. Trained on 365,000 athlete seasons." />
+  <meta property="og:image" content="logo.png" />
+  <link rel="canonical" href="https://sprintcalculator.com/long-distance-calculator.html" />
+  <link rel="icon" href="logo.png" type="image/png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8609690760733686" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: rgb(88,196,243); --blue-dk: rgb(37,158,210);
+      --bg: rgb(219,234,241); --dark: #1c2b35;
+      --white: #ffffff; --text: #111; --muted: #666;
+    }
+    body { font-family:'Barlow',sans-serif; background:var(--bg); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:84px 24px 48px; }
+
+    /* ── NAVBAR ── */
+    .navbar{position:fixed;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-between;padding:10px 32px;z-index:1000;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;}
+    .nav-logo img{width:32px;height:32px;}
+    .nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;}
+    .nav-link{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;transition:background .2s,color .2s;white-space:nowrap;background:transparent;}
+    .nav-link:hover{background:rgb(219,234,241);color:#000;}
+    .nav-link.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown{position:relative;display:inline-block;}
+    .nav-dropdown-trigger{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s;white-space:nowrap;}
+    .nav-dropdown-trigger:hover{background:rgb(219,234,241);color:#000;}
+    .nav-dropdown-trigger::after{content:'▾';font-size:10px;opacity:.6;}
+    .nav-dropdown-trigger.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown-trigger.active::after{opacity:1;}
+    .nav-dropdown-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:8px;z-index:200;min-width:200px;}
+    .nav-dropdown-menu-inner{background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);overflow:hidden;}
+    .nav-dropdown:hover .nav-dropdown-menu{display:block;}
+    .nav-dropdown-item{display:block;text-decoration:none;color:#333;font-size:13px;font-weight:600;padding:11px 18px;transition:background .15s,color .15s;border-bottom:1px solid rgba(0,0,0,.05);}
+    .nav-dropdown-item:last-child{border-bottom:none;}
+    .nav-dropdown-item:hover{background:rgb(219,234,241);color:rgb(37,158,210);}
+    .nav-legal{display:flex;align-items:center;gap:4px;}
+    .nav-policy{text-decoration:none;color:#999;font-size:12px;padding:7px 14px;border-radius:5px;transition:color .2s,background .2s;white-space:nowrap;}
+    .nav-policy:hover{color:#444;background:rgb(219,234,241);}
+    .nav-policy.active{color:rgb(37,158,210);font-weight:600;}
+    .nav-legal-sep{color:#ddd;font-size:12px;user-select:none;}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:5px;transition:background .2s;}
+    .nav-hamburger:hover{background:rgb(219,234,241);}
+    .nav-hamburger span{display:block;width:22px;height:2px;background:#444;border-radius:2px;}
+    .nav-hamburger span+span{margin-top:5px;}
+    .nav-mobile-menu{display:none;position:fixed;top:52px;left:0;width:100%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:999;flex-direction:column;padding:8px 0 12px;}
+    .nav-mobile-menu.open{display:flex;}
+    .nav-mobile-item{text-decoration:none;color:#333;font-size:15px;font-weight:600;padding:13px 24px;border-bottom:1px solid rgba(0,0,0,.04);transition:background .15s;}
+    .nav-mobile-item:hover{background:rgb(219,234,241);}
+    .nav-mobile-item.active{color:rgb(88,196,243);}
+    .nav-mobile-sep{height:1px;background:rgba(0,0,0,.06);margin:4px 0;}
+    .nav-mobile-legal{text-decoration:none;color:#999;font-size:13px;padding:10px 24px;display:block;transition:background .15s;}
+    .nav-mobile-legal:hover{background:rgb(219,234,241);}
+    @media(max-width:768px){
+      .navbar{padding:10px 16px;} .nav-links{display:none;} .nav-legal{display:none;}
+      .nav-hamburger{display:flex;flex-direction:column;justify-content:center;}
+    }
+
+    /* ── CONTENT ── */
+    .header{text-align:center;margin-bottom:24px;}
+    .header .tag{display:inline-block;background:rgba(88,196,243,.18);color:var(--blue-dk);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;}
+    .header h1{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;text-transform:uppercase;color:var(--dark);line-height:1.0;letter-spacing:-0.5px;}
+    .header h1 span{color:var(--blue);}
+    .header p{margin-top:6px;font-size:13px;color:var(--muted);}
+    .card{background:var(--white);border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.10);width:100%;max-width:720px;padding:28px 32px 24px;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dark);margin-bottom:14px;}
+    .section-label span{color:var(--blue);}
+    .divider{height:1px;background:#e8f1f6;margin:20px 0;}
+
+    /* mode / sub selector */
+    .mode-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;}
+    .mode-btn{padding:11px 16px;font-size:14px;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue-dk);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .mode-btn:hover{background:rgb(238,246,249);}
+    .mode-btn.active{background:var(--blue);color:#fff;}
+    .sub-nav{display:flex;gap:6px;justify-content:center;margin-bottom:18px;}
+    .sub-btn{padding:6px 16px;font-size:12px;border-radius:16px;border:1px solid #ccc;background:#fff;color:#555;cursor:pointer;font-family:'Barlow',sans-serif;}
+    .sub-btn.active{background:var(--dark);color:#fff;border-color:var(--dark);font-weight:700;}
+
+    /* quick target chips */
+    .quick-targets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+    .quick-target-btn{padding:8px 16px;font-size:13px;font-weight:700;border-radius:20px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .quick-target-btn:hover{background:#f2f2f2;}
+    .quick-target-btn.active{background:var(--dark);color:#fff;}
+
+    .field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+    .field select,.field input{width:100%;padding:9px 12px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;appearance:none;}
+    .field select:focus,.field input:focus{border-color:var(--blue);background:#fff;}
+
+    .column-input{display:grid;grid-template-columns:1.6fr 1fr 1.2fr auto;gap:8px;align-items:center;margin-bottom:10px;}
+    .column-input select,.column-input input{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .column-input select:focus,.column-input input:focus{border-color:var(--blue);background:#fff;}
+    .column-input button{background:#fdeaea;color:#d94040;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+    .target-row{display:grid;grid-template-columns:1.6fr 1.2fr;gap:8px;align-items:center;margin-bottom:10px;}
+    .target-row select{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .target-row select:focus{border-color:var(--blue);background:#fff;}
+    #addInputBtn{margin-top:2px;margin-bottom:6px;background:none;border:2px dashed #cfe0e8;color:var(--blue-dk);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;}
+    #addInputBtn:hover{background:#f4fafd;}
+    #predictionForm button[type="submit"]{width:100%;margin-top:6px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+    #predictionForm button[type="submit"]:hover{background:var(--blue-dk);}
+
+    .result-box{background:var(--dark);border-radius:12px;padding:20px 24px;text-align:center;}
+    .result-label-small{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px;}
+    .result-time-big{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;color:var(--white);line-height:1;letter-spacing:-1px;}
+    .result-mae{font-size:17px;font-weight:700;color:rgba(255,255,255,.75);margin-top:10px;}
+
+    .error{background:#fdeaea;border-radius:10px;padding:14px 18px;margin-top:14px;color:#b23b3b;font-size:13px;font-weight:600;}
+    .warning-note{background:#fff8e1;border-radius:10px;padding:12px 16px;margin-top:10px;color:#8a6d1a;font-size:12px;font-weight:600;text-align:center;}
+    .warning-note.severe{background:#fdead9;color:#a04a0a;border:1px solid #f0b784;}
+
+    /* explanation section, About-page style */
+    .full-text-section{background:#fff;border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.08);width:100%;max-width:720px;padding:40px 40px;margin-top:28px;}
+    .section-tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dk);margin-bottom:10px;}
+    .full-text-section h2{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:#111;margin-bottom:16px;line-height:1.15;text-transform:uppercase;}
+    .full-text-section p{font-size:14px;color:#555;line-height:1.8;}
+    .full-text-section p+p{margin-top:12px;}
+
+    @media(max-width:600px){
+      .card{padding:20px 16px 18px;}
+      .header h1{font-size:34px;}
+      .column-input{grid-template-columns:1fr;}
+      .target-row{grid-template-columns:1fr;}
+      .full-text-section{padding:28px 22px;}
+    }
+  
+    .toggle-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;}
+    .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:end;}
+    .check-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;}
+    .check-row input{width:16px;height:16px;accent-color:var(--blue-dk);}
+    .result-sub{font-size:13px;color:rgba(255,255,255,.6);margin-top:8px;min-height:1em;}
+    .result-unit{font-size:20px;font-weight:700;color:rgba(255,255,255,.7);margin-left:6px;letter-spacing:0;}
+    .eq-table,.coef-table{width:100%;border-collapse:collapse;font-size:14px;}
+    .eq-table td,.coef-table td,.coef-table th{padding:9px 10px;border-bottom:1px solid #edf3f7;text-align:left;}
+    .coef-table th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);}
+    .eq-table td.eq-mark{text-align:right;font-weight:700;color:var(--dark);font-variant-numeric:tabular-nums;}
+    .eq-wrap{margin-top:18px;}
+    .eq-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;color:var(--dark);margin-bottom:8px;}
+    .loading{text-align:center;color:var(--muted);font-size:14px;padding:20px 0;}
+    .faq h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:#111;margin:22px 0 8px;text-transform:uppercase;}
+    .faq a,.full-text-section a{color:var(--blue-dk);font-weight:600;}
+    .source-note{font-size:12px;color:#888;margin-top:14px;line-height:1.6;}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr;}}
+
+    .rc-row{display:grid;grid-template-columns:1.2fr 1fr 36px;gap:8px;margin-bottom:10px;align-items:center;}
+    .rc-row select,.rc-row input{padding:10px 12px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;width:100%;}
+    .rc-row select:focus,.rc-row input:focus{border-color:var(--blue);background:#fff;}
+    .rc-del{background:#fdeaea;color:#d94040;border:none;border-radius:8px;height:38px;font-size:12px;font-weight:700;cursor:pointer;}
+    #rcAdd{background:none;border:2px dashed #cfe0e8;color:var(--blue-dk);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-bottom:4px;}
+    #rcAdd:hover{background:#f4fafd;}
+    .rc-type-help{font-size:12px;color:var(--muted);text-align:center;margin-top:-4px;margin-bottom:6px;}
+    .rc-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px;}
+    .rc-table th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:2px solid #e0eaf0;}
+    .rc-table td{padding:10px 8px;border-bottom:1px solid #edf3f7;}
+    .rc-table td:first-child{font-weight:700;color:var(--dark);}
+    .rc-t{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .rc-range{color:#777;font-size:13px;white-space:nowrap;}
+    .rc-pace{color:#555;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .rc-pace span{color:#aaa;font-size:11px;margin-left:1px;}
+    .rc-given td{background:#f2f9fd;}
+    .rc-given .rc-range{color:var(--blue-dk);font-weight:700;}
+    .rc-table sup{color:var(--blue-dk);}
+    .rc-summary{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;}
+    .rc-note{background:#f4fafd;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:13px;color:#445;line-height:1.6;}
+    .rc-est{font-size:12px;color:#888;margin-top:8px;}
+    #rcSpecWrap{position:relative;}
+    .spec-box{position:relative;padding:34px 0 46px;}
+    .spec-slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;outline:none;cursor:pointer;margin:0;
+      background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--fill,50%),#e0eaf0 var(--fill,50%),#e0eaf0 100%);}
+    .spec-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 2px 8px rgba(88,196,243,.35);cursor:grab;position:relative;z-index:2;}
+    .spec-slider::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.15);}
+    .spec-slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 2px 8px rgba(88,196,243,.35);cursor:grab;}
+    .spec-bubble{position:absolute;top:0;transform:translateX(-50%);background:var(--dark);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;padding:3px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;}
+    .spec-bubble::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--dark);border-bottom:0;}
+    .spec-marks{position:absolute;left:0;right:0;top:34px;height:44px;pointer-events:none;}
+    .spec-tick{position:absolute;top:-4px;width:2px;height:16px;background:var(--dark);opacity:.35;transform:translateX(-50%);}
+    .spec-mark{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--dark);white-space:nowrap;}
+    .spec-end{position:absolute;top:32px;font-size:13.5px;font-weight:800;color:var(--blue-dk);white-space:nowrap;}
+    .spec-end.right{text-align:right;}
+    .spec-typical{position:absolute;top:30px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--dark);transform:translateX(-50%);pointer-events:none;display:none;z-index:1;}
+    #rcSpecWrap.locked .spec-slider{cursor:not-allowed;opacity:.75;}
+    #rcSpecWrap.locked .spec-bubble{background:var(--blue-dk);}
+    #rcSpecWrap.locked #rcSpecReset{display:none;}
+    .spec-row{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+    #rcSpecReset{background:none;border:none;color:var(--blue-dk);font-weight:700;font-size:12px;cursor:pointer;}
+    @media(max-width:600px){.spec-mark{font-size:10px;}.spec-end{font-size:12px;}.rc-hide-sm{display:none;}.rc-t{font-size:19px;}.rc-table td,.rc-table th{padding:8px 5px;}.rc-range{font-size:12px;}}
+
+  </style>
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Long Distance Calculator", "url": "https://sprintcalculator.com/long-distance-calculator.html", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Sprint Calculator"></a>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="index.html" class="nav-dropdown-trigger active">Calculators</a>
+      <div class="nav-dropdown-menu nav-mega-wrap"><div class="nav-dropdown-menu-inner nav-mega">
+        <div class="nav-mega-label">Race time calculators</div>
+        <div class="nav-mega-featured">
+          <a href="index.html" class="nav-mega-card"><b>Sprint</b><small>100m – 400m</small></a>
+          <a href="middle-distance-calculator.html" class="nav-mega-card"><b>Middle Distance</b><small>400m – 3000m</small></a>
+          <a href="long-distance-calculator.html" class="nav-mega-card active"><b>Long Distance</b><small>3000m – Marathon</small></a>
+        </div>
+        <div class="nav-mega-label more">More tools</div>
+        <div class="nav-mega-list">
+          <a href="conditions_converter.html" class="nav-mega-item"><b>Race Conditions Converter</b><small>Wind &amp; altitude adjusted times</small></a>
+          <a href="percentiles.html" class="nav-mega-item"><b>Percentiles</b><small>How your times rank</small></a>
+          <a href="world-athletics-points.html" class="nav-mega-item"><b>World Athletics Points</b><small>Score any mark (2025 tables)</small></a>
+          <a href="combined-events-calculator.html" class="nav-mega-item"><b>Decathlon &amp; Heptathlon</b><small>Combined events scores</small></a>
+        </div>
+      </div></div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="gear.html" class="nav-dropdown-trigger">Gear</a>
+      <div class="nav-dropdown-menu nav-mega-wrap"><div class="nav-dropdown-menu-inner nav-mega nav-mega-gear">
+        <div class="nav-mega-label">Gear we recommend</div>
+        <div class="nav-mega-featured">
+          <a href="gear.html#timing" class="nav-mega-card"><b>Timing</b><small>Stopwatches &amp; watches</small></a>
+          <a href="gear.html#performance-tech" class="nav-mega-card"><b>Performance Tech</b><small>Coming soon</small></a>
+          <a href="gear.html#nutrition-recovery" class="nav-mega-card"><b>Nutrition &amp; Recovery</b><small>Supplements we use</small></a>
+        </div>
+        <a href="gear.html" class="nav-mega-all">See all gear <span>&rarr;</span></a>
+      </div></div>
+    </div>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+  <div class="nav-legal">
+    <a href="privacy.html" class="nav-policy">Privacy</a>
+    <span class="nav-legal-sep">·</span>
+    <a href="terms_cond.html" class="nav-policy">Terms</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-mobile-item active">Calculators</a>
+  <a href="index.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator<small>100m – 400m</small></a>
+  <a href="middle-distance-calculator.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Middle Distance Calculator<small>400m – 3000m</small></a>
+  <a href="long-distance-calculator.html" class="nav-mobile-item active nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Long Distance Calculator<small>3000m – Marathon</small></a>
+  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Race Conditions Converter</a>
+  <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
+  <a href="world-athletics-points.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">World Athletics Points</a>
+  <a href="combined-events-calculator.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Decathlon &amp; Heptathlon</a>
+  <a href="gear.html" class="nav-mobile-item">Gear</a>
+  <a href="gear.html#timing" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Timing</a>
+  <a href="gear.html#performance-tech" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Performance Tech</a>
+  <a href="gear.html#nutrition-recovery" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Nutrition & Recovery</a>
+  <a href="about.html" class="nav-mobile-item">About</a>
+  <div class="nav-mobile-sep"></div>
+  <a href="privacy.html" class="nav-mobile-legal">Privacy Policy</a>
+  <a href="terms_cond.html" class="nav-mobile-legal">Terms & Conditions</a>
+</div>
+
+
+<div class="header">
+  <div class="tag">Trained on 365,000 athlete seasons</div>
+  <h1>Long Distance <span>Calculator</span></h1>
+  <p>A race time predictor for the 3000m, 5K, 10K, half marathon and marathon, built on real race data instead of a one-size-fits-all formula.</p>
+</div>
+<nav class="dist-switch" aria-label="Calculators by distance"><a href="index.html"><b>Sprint</b><span>100m – 400m</span></a><a href="middle-distance-calculator.html"><b>Middle</b><span>400m – 3000m</span></a><a href="long-distance-calculator.html" class="active"><b>Long</b><span>3000m – Marathon</span></a></nav>
+
+<div class="card">
+  <div class="toggle-row">
+    <div id="rcSex" class="sub-nav" style="margin:0;">
+      <button type="button" class="sub-btn active" data-sex="M">Men</button>
+      <button type="button" class="sub-btn" data-sex="W">Women</button>
+    </div>
+  </div>
+  <div id="rcLoading" class="loading">Loading the prediction model…</div>
+  <div id="rcForm" style="display:none;">
+    <div class="section-label">Your <span>Times</span></div>
+    <div id="rcRows"></div>
+    <button type="button" id="rcAdd">+ Add another time (more times = more precise)</button>
+    <div id="rcSpecWrap">
+      <div class="divider"></div>
+      <div class="spec-row"><div class="section-label" style="margin:0;">Athlete <span>Profile</span></div></div>
+      <div class="spec-box">
+        <div class="spec-bubble" id="rcSpecBubble">50%</div>
+        <input type="range" min="0" max="100" step="1" value="50" id="rcSpec" class="spec-slider" aria-label="Athlete profile">
+        <div class="spec-typical" id="rcSpecTypical"></div>
+        <div class="spec-marks" id="rcSpecMarks"></div>
+      </div>
+      <div class="rc-type-help" id="rcSpecHelp">Drag towards the distance where you are strongest.</div>
+    </div>
+  </div>
+  <div id="rcError" class="error" style="display:none;"></div>
+  <div id="rcResult" style="display:none;">
+    <div class="rc-summary" id="rcSummary"></div>
+    <table class="rc-table">
+      <thead><tr><th>Event</th><th>Prediction</th><th>Likely range</th><th>Pace</th><th class="rc-hide-sm"></th></tr></thead>
+      <tbody id="rcBody"></tbody>
+    </table>
+    <div class="rc-est">Likely range: half of athletes with your times run inside it.</div>
+    <div class="rc-est" id="rcEstNote" style="display:none;">† Estimated with less direct data (interpolated, converted from the mile, or via an intermediate event), so treat it as a rougher guide.</div>
+    <div class="rc-note" id="rcProfile" style="display:none;"></div>
+    <div class="rc-note" id="rcRiegel" style="display:none;"></div>
+    <div class="result-actions"><button type="button" class="copy-link-btn" id="rcCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button></div>
+  </div>
+</div>
+<div class="full-text-section faq">
+  <div class="section-tag">How It Works</div>
+  <h2>Why This Calculator Is Different</h2>
+  <p>Most race time calculators use the Riegel formula from 1977, the same curve for every runner. It works reasonably from 5K to the half marathon, but it is too optimistic for the marathon and it ignores what kind of runner you are. This calculator is built on real results instead: about 365,000 seasons of athletes, from 15-minute 5K runners to people finishing their first marathon.</p>
+  <p>For every distance and every combination of up to three known times, we fitted a model on the runners who raced exactly those distances in the same season. Enter one time for a quick estimate, or two or three for a much more precise one: a 10K plus a half marathon predicts your marathon far better than either alone.</p>
+
+  <h3>How accurate is it?</h3>
+  <p>We tested it on runners the model had never seen, entering one to three of their times and predicting another. Typical error (median), men / women:</p>
+  <table class="coef-table"><thead><tr><th>Predicting</th><th>This calculator</th><th>Riegel formula</th></tr></thead><tbody><tr><td>3000m</td><td><strong>1.8% / 2.0%</strong></td><td>3.9% / 3.8%</td></tr><tr><td>5K</td><td><strong>2.1% / 2.2%</strong></td><td>2.7% / 2.9%</td></tr><tr><td>10K</td><td><strong>2.2% / 2.7%</strong></td><td>2.8% / 3.2%</td></tr><tr><td>Half marathon</td><td><strong>2.4% / 2.9%</strong></td><td>3.6% / 4.0%</td></tr><tr><td>Marathon</td><td><strong>3.9% / 3.8%</strong></td><td>6.7% / 5.7%</td></tr></tbody></table>
+  <p>The "likely range" is calibrated: in the same test, half of the real results fell inside it.</p>
+
+  <h3>Why is my marathon prediction slower than on other calculators?</h3>
+  <p>Because real marathons are slower than the classic formula says. Fuel, pacing and the last 10K cost most runners several minutes, and our data reflects that. Scientific studies have found the same: the Riegel formula is fine up to the half marathon but gives marathon times that are too fast for most recreational runners.</p>
+
+  <h3>How does the athlete profile slider work?</h3>
+  <p>Two runners with the same 10K can be very different: one is a track runner who also races 10Ks, the other a marathoner. The slider goes from 0% (pure 3000m runner) to 100% (pure marathon runner), with the pure 5K, 10K and half marathon runner marked in between. A "pure 10K runner" is a runner whose best race, on the World Athletics points scale, is the 10K.</p>
+  <p>For every pair of distances, and for every performance level, we measured how runners of each type differ from the typical runner with the same time, and the slider moves between those real differences. Each runner's type comes from their personal bests across all their seasons, the same way you know yours. The marks are not evenly spaced on purpose: their distance shows how different neighbouring types really are (a 3000m and a 5K runner are more alike than a 5K and a 10K runner). Until you move the slider you get the typical runner with your time. In our tests on runners the model had never seen, setting the slider to the runner's type made predictions about 10% more precise (from 2.4% to 2.2%): in long distance, runners of different types are more alike than on the track, and the biggest effect is on the marathon. With two or more times the calculator works out your profile from them.</p>
+
+  <h3>Which times should I enter?</h3>
+  <p>Recent all-out races from the same season give the best predictions. If you enter a time from a hilly course or a hot day, expect your prediction to be a little slow.</p>
+
+  <p class="source-note">Data: season bests from the UK Power of 10 rankings (dataset published by Blythe &amp; Király, PLOS ONE 2016) and the Italian Athletics Federation (FIDAL) rankings 2005-2021, road and track. Riegel formula: T2 = T1 × (D2/D1)^1.06.</p>
+</div>
+
+<div class="full-text-section">
+  <div class="section-tag">More Tools</div>
+  <h2>Other Calculators</h2>
+  <p><a href="index.html">Sprint Calculator</a>: predict your 10m to 400m and hurdles times from real race data.<br>
+  <a href="middle-distance-calculator.html">Middle Distance Calculator</a>: predict your 400m, 800m, 1500m, mile and 3000m.<br>
+  <a href="world-athletics-points.html">World Athletics Points Calculator</a>: convert any mark to points with the 2025 scoring tables.<br>
+  <a href="combined-events-calculator.html">Decathlon &amp; Heptathlon Calculator</a>: score every event of a combined events competition.</p>
+</div>
+<script>window.RACE_PAGE={inputs:["3000","5k","10k","HM","Mar"],outputs:["3000","5k","10k","HM","Mar"],pace:"road",defaultEvent:"10k",spec:{page:"long",labels:["Pure 3000m","5K","10K","Half","Pure marathon"]}};</script>
+<script src="race_model.js"></script>
+<script src="race_calc.js"></script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+</script>
+</body>
+</html>

@@ -52,6 +52,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-dropdown-item{display:block;text-decoration:none;color:#333;font-size:13px;font-weight:600;padding:11px 18px;transition:background .15s,color .15s;border-bottom:1px solid rgba(0,0,0,.05);}
     .nav-dropdown-item:last-child{border-bottom:none;}
     .nav-dropdown-item:hover{background:rgb(219,234,241);color:rgb(37,158,210);}
+    .nav-dropdown-item.active{color:rgb(37,158,210);}
     .nav-legal{display:flex;align-items:center;gap:4px;}
     .nav-policy{text-decoration:none;color:#999;font-size:12px;padding:7px 14px;border-radius:5px;transition:color .2s,background .2s;white-space:nowrap;}
     .nav-policy:hover{color:#444;background:rgb(219,234,241);}
@@ -136,6 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .follow-divider{display:none;}
     }
   </style>
+  <link rel="stylesheet" href="nav.css">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -145,21 +147,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="nav-links">
     <div class="nav-dropdown">
       <a href="index.html" class="nav-dropdown-trigger">Calculators</a>
-      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
-        <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
-        <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
-        <a href="percentiles.html" class="nav-dropdown-item">Percentiles</a>
-        <a href="world-athletics-points.html" class="nav-dropdown-item">World Athletics Points</a>
-        <a href="combined-events-calculator.html" class="nav-dropdown-item">Decathlon &amp; Heptathlon</a>
+      <div class="nav-dropdown-menu nav-mega-wrap"><div class="nav-dropdown-menu-inner nav-mega">
+        <div class="nav-mega-label">Race time calculators</div>
+        <div class="nav-mega-featured">
+          <a href="index.html" class="nav-mega-card"><b>Sprint</b><small>100m – 400m</small></a>
+          <a href="middle-distance-calculator.html" class="nav-mega-card"><b>Middle Distance</b><small>400m – 3000m</small></a>
+          <a href="long-distance-calculator.html" class="nav-mega-card"><b>Long Distance</b><small>3000m – Marathon</small></a>
+        </div>
+        <div class="nav-mega-label more">More tools</div>
+        <div class="nav-mega-list">
+          <a href="conditions_converter.html" class="nav-mega-item"><b>Race Conditions Converter</b><small>Wind &amp; altitude adjusted times</small></a>
+          <a href="percentiles.html" class="nav-mega-item"><b>Percentiles</b><small>How your times rank</small></a>
+          <a href="world-athletics-points.html" class="nav-mega-item"><b>World Athletics Points</b><small>Score any mark (2025 tables)</small></a>
+          <a href="combined-events-calculator.html" class="nav-mega-item"><b>Decathlon &amp; Heptathlon</b><small>Combined events scores</small></a>
+        </div>
       </div></div>
     </div>
     <div class="nav-dropdown">
       <a href="gear.html" class="nav-dropdown-trigger active">Gear</a>
-      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
-        <a href="gear.html" class="nav-dropdown-item">All Gear</a>
-        <a href="gear.html#timing" class="nav-dropdown-item">Timing</a>
-        <a href="gear.html#performance-tech" class="nav-dropdown-item">Performance Tech</a>
-        <a href="gear.html#nutrition-recovery" class="nav-dropdown-item">Nutrition & Recovery</a>
+      <div class="nav-dropdown-menu nav-mega-wrap"><div class="nav-dropdown-menu-inner nav-mega nav-mega-gear">
+        <div class="nav-mega-label">Gear we recommend</div>
+        <div class="nav-mega-featured">
+          <a href="gear.html#timing" class="nav-mega-card"><b>Timing</b><small>Stopwatches &amp; watches</small></a>
+          <a href="gear.html#performance-tech" class="nav-mega-card"><b>Performance Tech</b><small>Coming soon</small></a>
+          <a href="gear.html#nutrition-recovery" class="nav-mega-card"><b>Nutrition &amp; Recovery</b><small>Supplements we use</small></a>
+        </div>
+        <a href="gear.html" class="nav-mega-all">See all gear <span>&rarr;</span></a>
       </div></div>
     </div>
     <a href="about.html" class="nav-link">About</a>
@@ -176,8 +189,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  
 <div class="nav-mobile-menu" id="mobileMenu">
   <a href="index.html" class="nav-mobile-item">Calculators</a>
-  <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
-  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
+  <a href="index.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator<small>100m – 400m</small></a>
+  <a href="middle-distance-calculator.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Middle Distance Calculator<small>400m – 3000m</small></a>
+  <a href="long-distance-calculator.html" class="nav-mobile-item nav-mobile-main" style="padding-left:36px;font-weight:400;font-size:14px;">Long Distance Calculator<small>3000m – Marathon</small></a>
+  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Race Conditions Converter</a>
   <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
   <a href="world-athletics-points.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">World Athletics Points</a>
   <a href="combined-events-calculator.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Decathlon &amp; Heptathlon</a>

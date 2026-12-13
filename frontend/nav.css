@@ -1,0 +1,114 @@
+/* Calculators mega menu (desktop). Loaded on every page after the page's own styles. */
+.nav-dropdown-menu.nav-mega-wrap { min-width: 0; padding-top: 12px; }
+.nav-dropdown:hover .nav-mega-wrap { animation: navMegaIn .18s ease-out; }
+@keyframes navMegaIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.nav-dropdown-menu-inner.nav-mega {
+  width: 560px;
+  padding: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 18px 50px rgba(28, 43, 53, .18), 0 2px 8px rgba(28, 43, 53, .06);
+}
+/* soft blurred colour behind the three main calculators */
+.nav-mega::before {
+  content: '';
+  position: absolute;
+  left: -40px; right: -40px; top: -60px; height: 190px;
+  background:
+    radial-gradient(160px 110px at 18% 60%, rgba(88, 196, 243, .45), transparent 70%),
+    radial-gradient(170px 110px at 52% 45%, rgba(88, 196, 243, .30), transparent 70%),
+    radial-gradient(160px 110px at 86% 60%, rgba(37, 158, 210, .35), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.nav-mega > * { position: relative; }
+
+.nav-mega-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgb(37, 158, 210);
+  margin: 0 4px 10px;
+}
+.nav-mega-label.more { color: #7a8a94; margin-top: 14px; }
+
+.nav-mega-featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nav-mega-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  padding: 14px 14px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 4px 14px rgba(28, 43, 53, .07);
+  transition: transform .15s, box-shadow .15s, background .15s, border-color .15s;
+}
+.nav-mega-card:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: rgb(88, 196, 243);
+  box-shadow: 0 10px 24px rgba(88, 196, 243, .28);
+}
+.nav-mega-card.active { border-color: rgb(88, 196, 243); background: #fff; }
+.nav-mega-card::before {
+  content: '';
+  display: block;
+  width: 26px; height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(88, 196, 243), rgb(37, 158, 210));
+  margin-bottom: 10px;
+  transition: width .2s;
+}
+.nav-mega-card:hover::before, .nav-mega-card.active::before { width: 44px; }
+.nav-mega-card b {
+  font-family: 'Barlow Condensed', 'Barlow', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  color: #1c2b35;
+  line-height: 1.05;
+}
+.nav-mega-card small { font-size: 12px; font-weight: 600; color: #6b7c87; }
+
+.nav-mega-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.nav-mega-item {
+  display: block;
+  text-decoration: none;
+  padding: 9px 10px;
+  border-radius: 9px;
+  transition: background .15s;
+}
+.nav-mega-item:hover { background: rgba(88, 196, 243, .14); }
+.nav-mega-item b { display: block; font-size: 13px; font-weight: 700; color: #26343d; }
+.nav-mega-item small { display: block; font-size: 11.5px; color: #7a8a94; margin-top: 1px; }
+.nav-mega-item:hover b, .nav-mega-item.active b { color: rgb(37, 158, 210); }
+
+/* Gear variant */
+.nav-dropdown-menu-inner.nav-mega.nav-mega-gear { width: 520px; }
+.nav-mega-gear .nav-mega-card b { font-size: 17px; }
+.nav-mega-all {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 12px; padding: 11px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px; font-weight: 700; color: #26343d;
+  background: rgba(88, 196, 243, .10);
+  transition: background .15s, color .15s;
+}
+.nav-mega-all span { color: rgb(37, 158, 210); transition: transform .15s; }
+.nav-mega-all:hover { background: rgba(88, 196, 243, .2); color: rgb(37, 158, 210); }
+.nav-mega-all:hover span { transform: translateX(3px); }
+
+/* mobile menu: highlight the three main calculators */
+.nav-mobile-item.nav-mobile-main { font-weight: 700 !important; color: #1c2b35; }
+.nav-mobile-item.nav-mobile-main small { display: block; font-size: 12px; font-weight: 500; color: #7a8a94; }
