@@ -20,7 +20,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:title" content="Sprint Calculator - Predict Your Sprint and Hurdles Times" />
   <meta property="og:description" content="Predict from 10m to 400m times. Tool trained on 30,000+ official races. Free, instant, built by sprinters." />
   <meta property="og:image" content="logo.png" />
-  <link rel="canonical" href="https://sprintcalculator.com" />
+  <link rel="canonical" href="https://sprintcalculator.com/" />
   <link rel="icon" href="logo.png" type="image/png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
@@ -158,6 +158,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
         <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
         <a href="percentiles.html" class="nav-dropdown-item">Percentiles</a>
+        <a href="world-athletics-points.html" class="nav-dropdown-item">World Athletics Points</a>
+        <a href="combined-events-calculator.html" class="nav-dropdown-item">Decathlon &amp; Heptathlon</a>
       </div></div>
     </div>
     <div class="nav-dropdown">
@@ -184,6 +186,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
   <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
   <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
+  <a href="world-athletics-points.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">World Athletics Points</a>
+  <a href="combined-events-calculator.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Decathlon &amp; Heptathlon</a>
   <a href="gear.html" class="nav-mobile-item">Gear</a>
   <a href="gear.html#timing" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Timing</a>
   <a href="gear.html#performance-tech" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Performance Tech</a>
@@ -239,6 +243,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <p>Sprint Calculator uses real race data — thousands of recorded splits from 100m, 200m, 400m, and hurdle races — to predict how your times connect to each other. Give it one or more known times (a full race, or a split within a race) and it estimates another distance using the same underlying pace patterns real athletes show at that level.</p>
   <p>With a single input, it uses a simple statistical fit. With two or more, it switches to a machine-learning model (XGBoost) trained on the database, which captures pacing patterns a straight line can't. Every prediction also reports its Mean Absolute Error (MAE) — a measure of how much predictions like this one typically miss by, so you know how much to trust the number.</p>
   <p>Some inputs are marked as splits of a longer race (e.g. "150m (split 400m)") because a mid-race checkpoint is run at a different pace than an all-out effort over that same distance — the calculator accounts for that difference automatically when it converts between a standalone mark and a split.</p>
+</div>
+
+<div class="full-text-section">
+  <div class="section-tag">More Tools</div>
+  <h2>More Calculators</h2>
+  <p><a href="world-athletics-points.html" style="color:var(--blue-dk);font-weight:600;">World Athletics Points Calculator</a>: convert any track, road or field mark to points with the 2025 scoring tables.<br>
+  <a href="combined-events-calculator.html" style="color:var(--blue-dk);font-weight:600;">Decathlon &amp; Heptathlon Calculator</a>: score every event of a combined events competition.<br>
+  <a href="conditions_converter.html" style="color:var(--blue-dk);font-weight:600;">Conditions Converter</a>: adjust 100m and 200m times for wind, altitude, temperature and lane.<br>
+  <a href="percentiles.html" style="color:var(--blue-dk);font-weight:600;">Percentiles</a>: see how your marks and splits rank against our race database.</p>
 </div>
 
 <script src="events_config.js"></script>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W5TJFTKC');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <script>
+  if (window.location.hostname === 'sprint-calculator.onrender.com') {
+    window.location.replace('https://sprintcalculator.com' + window.location.pathname);
+  }
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Athletics Points Calculator (2025 Scoring Tables)</title>
+  <meta name="description" content="Free World Athletics points calculator using the official 2025 scoring tables. Convert any track, road or field mark to points and find equivalent marks." />
+  <meta property="og:title" content="World Athletics Points Calculator (2025 Scoring Tables)" />
+  <meta property="og:description" content="Free World Athletics points calculator using the official 2025 scoring tables. Convert any track, road or field mark to points and find equivalent marks." />
+  <meta property="og:image" content="logo.png" />
+  <link rel="canonical" href="https://sprintcalculator.com/world-athletics-points.html" />
+  <link rel="icon" href="logo.png" type="image/png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8609690760733686" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: rgb(88,196,243); --blue-dk: rgb(37,158,210);
+      --bg: rgb(219,234,241); --dark: #1c2b35;
+      --white: #ffffff; --text: #111; --muted: #666;
+    }
+    body { font-family:'Barlow',sans-serif; background:var(--bg); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:84px 24px 48px; }
+
+    /* ── NAVBAR ── */
+    .navbar{position:fixed;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-between;padding:10px 32px;z-index:1000;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;}
+    .nav-logo img{width:32px;height:32px;}
+    .nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;}
+    .nav-link{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;transition:background .2s,color .2s;white-space:nowrap;background:transparent;}
+    .nav-link:hover{background:rgb(219,234,241);color:#000;}
+    .nav-link.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown{position:relative;display:inline-block;}
+    .nav-dropdown-trigger{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s;white-space:nowrap;}
+    .nav-dropdown-trigger:hover{background:rgb(219,234,241);color:#000;}
+    .nav-dropdown-trigger::after{content:'▾';font-size:10px;opacity:.6;}
+    .nav-dropdown-trigger.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown-trigger.active::after{opacity:1;}
+    .nav-dropdown-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:8px;z-index:200;min-width:200px;}
+    .nav-dropdown-menu-inner{background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);overflow:hidden;}
+    .nav-dropdown:hover .nav-dropdown-menu{display:block;}
+    .nav-dropdown-item{display:block;text-decoration:none;color:#333;font-size:13px;font-weight:600;padding:11px 18px;transition:background .15s,color .15s;border-bottom:1px solid rgba(0,0,0,.05);}
+    .nav-dropdown-item:last-child{border-bottom:none;}
+    .nav-dropdown-item:hover{background:rgb(219,234,241);color:rgb(37,158,210);}
+    .nav-legal{display:flex;align-items:center;gap:4px;}
+    .nav-policy{text-decoration:none;color:#999;font-size:12px;padding:7px 14px;border-radius:5px;transition:color .2s,background .2s;white-space:nowrap;}
+    .nav-policy:hover{color:#444;background:rgb(219,234,241);}
+    .nav-policy.active{color:rgb(37,158,210);font-weight:600;}
+    .nav-legal-sep{color:#ddd;font-size:12px;user-select:none;}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:5px;transition:background .2s;}
+    .nav-hamburger:hover{background:rgb(219,234,241);}
+    .nav-hamburger span{display:block;width:22px;height:2px;background:#444;border-radius:2px;}
+    .nav-hamburger span+span{margin-top:5px;}
+    .nav-mobile-menu{display:none;position:fixed;top:52px;left:0;width:100%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:999;flex-direction:column;padding:8px 0 12px;}
+    .nav-mobile-menu.open{display:flex;}
+    .nav-mobile-item{text-decoration:none;color:#333;font-size:15px;font-weight:600;padding:13px 24px;border-bottom:1px solid rgba(0,0,0,.04);transition:background .15s;}
+    .nav-mobile-item:hover{background:rgb(219,234,241);}
+    .nav-mobile-item.active{color:rgb(88,196,243);}
+    .nav-mobile-sep{height:1px;background:rgba(0,0,0,.06);margin:4px 0;}
+    .nav-mobile-legal{text-decoration:none;color:#999;font-size:13px;padding:10px 24px;display:block;transition:background .15s;}
+    .nav-mobile-legal:hover{background:rgb(219,234,241);}
+    @media(max-width:768px){
+      .navbar{padding:10px 16px;} .nav-links{display:none;} .nav-legal{display:none;}
+      .nav-hamburger{display:flex;flex-direction:column;justify-content:center;}
+    }
+
+    /* ── CONTENT ── */
+    .header{text-align:center;margin-bottom:24px;}
+    .header .tag{display:inline-block;background:rgba(88,196,243,.18);color:var(--blue-dk);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;}
+    .header h1{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;text-transform:uppercase;color:var(--dark);line-height:1.0;letter-spacing:-0.5px;}
+    .header h1 span{color:var(--blue);}
+    .header p{margin-top:6px;font-size:13px;color:var(--muted);}
+    .card{background:var(--white);border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.10);width:100%;max-width:720px;padding:28px 32px 24px;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dark);margin-bottom:14px;}
+    .section-label span{color:var(--blue);}
+    .divider{height:1px;background:#e8f1f6;margin:20px 0;}
+
+    /* mode / sub selector */
+    .mode-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;}
+    .mode-btn{padding:11px 16px;font-size:14px;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue-dk);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .mode-btn:hover{background:rgb(238,246,249);}
+    .mode-btn.active{background:var(--blue);color:#fff;}
+    .sub-nav{display:flex;gap:6px;justify-content:center;margin-bottom:18px;}
+    .sub-btn{padding:6px 16px;font-size:12px;border-radius:16px;border:1px solid #ccc;background:#fff;color:#555;cursor:pointer;font-family:'Barlow',sans-serif;}
+    .sub-btn.active{background:var(--dark);color:#fff;border-color:var(--dark);font-weight:700;}
+
+    /* quick target chips */
+    .quick-targets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+    .quick-target-btn{padding:8px 16px;font-size:13px;font-weight:700;border-radius:20px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .quick-target-btn:hover{background:#f2f2f2;}
+    .quick-target-btn.active{background:var(--dark);color:#fff;}
+
+    .field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+    .field select,.field input{width:100%;padding:9px 12px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;appearance:none;}
+    .field select:focus,.field input:focus{border-color:var(--blue);background:#fff;}
+
+    .column-input{display:grid;grid-template-columns:1.6fr 1fr 1.2fr auto;gap:8px;align-items:center;margin-bottom:10px;}
+    .column-input select,.column-input input{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .column-input select:focus,.column-input input:focus{border-color:var(--blue);background:#fff;}
+    .column-input button{background:#fdeaea;color:#d94040;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+    .target-row{display:grid;grid-template-columns:1.6fr 1.2fr;gap:8px;align-items:center;margin-bottom:10px;}
+    .target-row select{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .target-row select:focus{border-color:var(--blue);background:#fff;}
+    #addInputBtn{margin-top:2px;margin-bottom:6px;background:none;border:2px dashed #cfe0e8;color:var(--blue-dk);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;}
+    #addInputBtn:hover{background:#f4fafd;}
+    #predictionForm button[type="submit"]{width:100%;margin-top:6px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+    #predictionForm button[type="submit"]:hover{background:var(--blue-dk);}
+
+    .result-box{background:var(--dark);border-radius:12px;padding:20px 24px;text-align:center;}
+    .result-label-small{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px;}
+    .result-time-big{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;color:var(--white);line-height:1;letter-spacing:-1px;}
+    .result-mae{font-size:17px;font-weight:700;color:rgba(255,255,255,.75);margin-top:10px;}
+
+    .error{background:#fdeaea;border-radius:10px;padding:14px 18px;margin-top:14px;color:#b23b3b;font-size:13px;font-weight:600;}
+    .warning-note{background:#fff8e1;border-radius:10px;padding:12px 16px;margin-top:10px;color:#8a6d1a;font-size:12px;font-weight:600;text-align:center;}
+    .warning-note.severe{background:#fdead9;color:#a04a0a;border:1px solid #f0b784;}
+
+    /* explanation section, About-page style */
+    .full-text-section{background:#fff;border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.08);width:100%;max-width:720px;padding:40px 40px;margin-top:28px;}
+    .section-tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dk);margin-bottom:10px;}
+    .full-text-section h2{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:#111;margin-bottom:16px;line-height:1.15;text-transform:uppercase;}
+    .full-text-section p{font-size:14px;color:#555;line-height:1.8;}
+    .full-text-section p+p{margin-top:12px;}
+
+    @media(max-width:600px){
+      .card{padding:20px 16px 18px;}
+      .header h1{font-size:34px;}
+      .column-input{grid-template-columns:1fr;}
+      .target-row{grid-template-columns:1fr;}
+      .full-text-section{padding:28px 22px;}
+    }
+  
+    .toggle-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;}
+    .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:end;}
+    .check-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;}
+    .check-row input{width:16px;height:16px;accent-color:var(--blue-dk);}
+    .result-sub{font-size:13px;color:rgba(255,255,255,.6);margin-top:8px;min-height:1em;}
+    .result-unit{font-size:20px;font-weight:700;color:rgba(255,255,255,.7);margin-left:6px;letter-spacing:0;}
+    .eq-table,.coef-table{width:100%;border-collapse:collapse;font-size:14px;}
+    .eq-table td,.coef-table td,.coef-table th{padding:9px 10px;border-bottom:1px solid #edf3f7;text-align:left;}
+    .coef-table th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);}
+    .eq-table td.eq-mark{text-align:right;font-weight:700;color:var(--dark);font-variant-numeric:tabular-nums;}
+    .eq-wrap{margin-top:18px;}
+    .eq-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;color:var(--dark);margin-bottom:8px;}
+    .loading{text-align:center;color:var(--muted);font-size:14px;padding:20px 0;}
+    .faq h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:#111;margin:22px 0 8px;text-transform:uppercase;}
+    .faq a,.full-text-section a{color:var(--blue-dk);font-weight:600;}
+    .source-note{font-size:12px;color:#888;margin-top:14px;line-height:1.6;}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr;}}
+
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "World Athletics Points Calculator", "url": "https://sprintcalculator.com/world-athletics-points.html", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Sprint Calculator"></a>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="index.html" class="nav-dropdown-trigger active">Calculators</a>
+      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+        <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
+        <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
+        <a href="percentiles.html" class="nav-dropdown-item">Percentiles</a>
+        <a href="world-athletics-points.html" class="nav-dropdown-item active">World Athletics Points</a>
+        <a href="combined-events-calculator.html" class="nav-dropdown-item">Decathlon &amp; Heptathlon</a>
+      </div></div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="gear.html" class="nav-dropdown-trigger">Gear</a>
+      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+        <a href="gear.html" class="nav-dropdown-item">All Gear</a>
+        <a href="gear.html#timing" class="nav-dropdown-item">Timing</a>
+        <a href="gear.html#performance-tech" class="nav-dropdown-item">Performance Tech</a>
+        <a href="gear.html#nutrition-recovery" class="nav-dropdown-item">Nutrition & Recovery</a>
+      </div></div>
+    </div>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+  <div class="nav-legal">
+    <a href="privacy.html" class="nav-policy">Privacy</a>
+    <span class="nav-legal-sep">·</span>
+    <a href="terms_cond.html" class="nav-policy">Terms</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-mobile-item active">Calculators</a>
+  <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
+  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
+  <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
+  <a href="world-athletics-points.html" class="nav-mobile-item active" style="padding-left:36px;font-weight:400;font-size:14px;">World Athletics Points</a>
+  <a href="combined-events-calculator.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Decathlon &amp; Heptathlon</a>
+  <a href="gear.html" class="nav-mobile-item">Gear</a>
+  <a href="gear.html#timing" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Timing</a>
+  <a href="gear.html#performance-tech" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Performance Tech</a>
+  <a href="gear.html#nutrition-recovery" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Nutrition & Recovery</a>
+  <a href="about.html" class="nav-mobile-item">About</a>
+  <div class="nav-mobile-sep"></div>
+  <a href="privacy.html" class="nav-mobile-legal">Privacy Policy</a>
+  <a href="terms_cond.html" class="nav-mobile-legal">Terms & Conditions</a>
+</div>
+
+
+<div class="header">
+  <div class="tag">2025 Scoring Tables</div>
+  <h1>World Athletics <span>Points</span> Calculator</h1>
+  <p>Convert any track, road or field mark into World Athletics points, and back.</p>
+</div>
+
+<div class="card">
+  <div id="waModeNav" class="mode-nav">
+    <button type="button" class="mode-btn active" data-mode="mark">Mark → Points</button>
+    <button type="button" class="mode-btn" data-mode="points">Points → Mark</button>
+  </div>
+  <div class="toggle-row">
+    <div id="waSexNav" class="sub-nav" style="margin:0;">
+      <button type="button" class="sub-btn active" data-sex="M">Men</button>
+      <button type="button" class="sub-btn" data-sex="W">Women</button>
+    </div>
+    <div id="waVenueNav" class="sub-nav" style="margin:0;">
+      <button type="button" class="sub-btn active" data-venue="out">Outdoor</button>
+      <button type="button" class="sub-btn" data-venue="sh">Short track (indoor)</button>
+    </div>
+  </div>
+
+  <div id="waLoading" class="loading">Loading scoring tables…</div>
+  <form id="waForm" style="display:none;" autocomplete="off">
+    <div class="grid-2">
+      <div class="field">
+        <label for="waEvent">Event</label>
+        <select id="waEvent"></select>
+      </div>
+      <div class="field" id="waMarkField">
+        <label for="waMark" id="waMarkLabel">Time</label>
+        <input id="waMark" type="text" inputmode="decimal" placeholder="e.g. 10.85">
+      </div>
+      <div class="field" id="waPointsField" style="display:none;">
+        <label for="waPoints">Points</label>
+        <input id="waPoints" type="number" min="1" max="1400" step="1" placeholder="e.g. 1000">
+      </div>
+    </div>
+    <label class="check-row" id="waHandRow" style="display:none;"><input type="checkbox" id="waHand"> Hand-timed mark</label>
+  </form>
+
+  <div id="waError" class="error" style="display:none;"></div>
+
+  <div id="waResult" style="display:none;margin-top:18px;">
+    <div class="result-box">
+      <div class="result-label-small" id="waResultLabel">—</div>
+      <div class="result-time-big"><span id="waResultBig">—</span><span class="result-unit" id="waResultUnit">points</span></div>
+      <div class="result-sub" id="waResultSub"></div>
+    </div>
+  </div>
+
+  <div id="waEquiv" class="eq-wrap" style="display:none;">
+    <div class="eq-title" id="waEquivTitle">Equivalent marks</div>
+    <table class="eq-table"><tbody id="waEquivBody"></tbody></table>
+  </div>
+</div>
+
+<div class="full-text-section faq">
+  <div class="section-tag">How It Works</div>
+  <h2>About World Athletics Points</h2>
+  <p>The World Athletics Scoring Tables of Athletics give every event its own points scale, so a 100m time can be compared with a 1500m time, a long jump or a marathon. The tables were created in 1982 by Dr. Bojidar Spiriev and are now maintained by his son, Attila Spiriev. Men and women have separate tables, and the scale tops out at 1400 points.</p>
+  <p>This calculator uses the exact values printed in the official tables, not a fitted curve. Type a mark to get its score, or switch to <em>Points → Mark</em> to see what mark you need in any event for a given score. The table below each result shows what the same score is worth in other events.</p>
+
+  <h3>Which edition of the tables is used?</h3>
+  <p>The 2025 revised edition (April 2025), built from results up to 2024. It is the edition World Athletics uses for result scores in the World Rankings. Compared with 2022, it adjusts the marathon, 25km and 30km road tables and adds the road mile, the mixed 4x400m, the 300m hurdles and the half marathon and marathon race walks.</p>
+
+  <h3>What happens if my mark falls between two values?</h3>
+  <p>The official rule is that the lower score applies. For example, if the table lists one time for 1001 points and a slower one for 1000 points, any time in between scores 1000.</p>
+
+  <h3>How do I score a hand-timed mark?</h3>
+  <p>Tick <em>Hand-timed mark</em>. As the tables specify, 0.24 seconds is added for sprints and hurdles up to 200m, and 0.14 seconds for the 300m, 400m and 400m hurdles, before the time is scored.</p>
+
+  <h3>Is this the same as my World Ranking score?</h3>
+  <p>Not exactly. In the World Rankings, the points from these tables are the <em>result score</em>. World Athletics then adds a placing score that depends on your finishing position and the level of the competition, and applies modifications such as wind in the sprints, short hurdles and horizontal jumps. This calculator shows the pure table score.</p>
+
+  <h3>Outdoor or short track?</h3>
+  <p>Many track events have a separate short track (indoor) table because races on a 200m track are slower. Field events, the 50m, 55m and 60m and the short hurdles use one table for both.</p>
+
+  <h3>Are these the same points as in a decathlon?</h3>
+  <p>No. Decathlon, heptathlon and pentathlon totals use a different scoring system. To score a combined event, use our <a href="combined-events-calculator.html">decathlon and heptathlon calculator</a>. You can then enter the final total here (event: Decathlon or Heptathlon) to convert it to World Athletics points.</p>
+
+  <p class="source-note">Source: World Athletics Scoring Tables of Athletics, 2025 revised edition, by Dr. Bojidar Spiriev, updated by Attila Spiriev. For official purposes, always check the published tables.</p>
+</div>
+
+<div class="full-text-section">
+  <div class="section-tag">More Tools</div>
+  <h2>Other Calculators</h2>
+  <p><a href="index.html">Sprint Calculator</a>: predict your 10m to 400m and hurdles times from real race data.<br>
+  <a href="combined-events-calculator.html">Decathlon &amp; Heptathlon Calculator</a>: score every event of a combined events competition.<br>
+  <a href="conditions_converter.html">Conditions Converter</a>: adjust 100m and 200m times for wind, altitude, temperature and lane.<br>
+  <a href="percentiles.html">Percentiles</a>: see how your marks and splits rank against our race database.</p>
+</div>
+
+<script src="wa_points.js"></script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+</script>
+</body>
+</html>

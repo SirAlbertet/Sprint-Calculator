@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sprint-calculator.onrender.com/</loc></url>
-  <url><loc>https://sprint-calculator.onrender.com/about.html</loc></url>
-  <url><loc>https://sprint-calculator.onrender.com/gear.html</loc></url>
-  <url><loc>https://sprint-calculator.onrender.com/privacy.html</loc></url>
-  <url><loc>https://sprint-calculator.onrender.com/conditions_converter.html</loc></url>
-  <url><loc>https://sprint-calculator.onrender.com/terms_cond.html</loc></url>
+  <url><loc>https://sprintcalculator.com/</loc></url>
+  <url><loc>https://sprintcalculator.com/conditions_converter.html</loc></url>
+  <url><loc>https://sprintcalculator.com/percentiles.html</loc></url>
+  <url><loc>https://sprintcalculator.com/world-athletics-points.html</loc></url>
+  <url><loc>https://sprintcalculator.com/combined-events-calculator.html</loc></url>
+  <url><loc>https://sprintcalculator.com/gear.html</loc></url>
+  <url><loc>https://sprintcalculator.com/about.html</loc></url>
+  <url><loc>https://sprintcalculator.com/privacy.html</loc></url>
+  <url><loc>https://sprintcalculator.com/terms_cond.html</loc></url>
 </urlset>

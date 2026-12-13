@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W5TJFTKC');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <script>
+  if (window.location.hostname === 'sprint-calculator.onrender.com') {
+    window.location.replace('https://sprintcalculator.com' + window.location.pathname);
+  }
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decathlon &amp; Heptathlon Calculator (Official Scoring)</title>
+  <meta name="description" content="Free decathlon, heptathlon and pentathlon points calculator with the official World Athletics combined events formulas. Live score for every event." />
+  <meta property="og:title" content="Decathlon &amp; Heptathlon Calculator (Official Scoring)" />
+  <meta property="og:description" content="Free decathlon, heptathlon and pentathlon points calculator with the official World Athletics combined events formulas. Live score for every event." />
+  <meta property="og:image" content="logo.png" />
+  <link rel="canonical" href="https://sprintcalculator.com/combined-events-calculator.html" />
+  <link rel="icon" href="logo.png" type="image/png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGHYN2HE0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGHYN2HE0');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8609690760733686" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: rgb(88,196,243); --blue-dk: rgb(37,158,210);
+      --bg: rgb(219,234,241); --dark: #1c2b35;
+      --white: #ffffff; --text: #111; --muted: #666;
+    }
+    body { font-family:'Barlow',sans-serif; background:var(--bg); min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:84px 24px 48px; }
+
+    /* ── NAVBAR ── */
+    .navbar{position:fixed;top:0;left:0;width:100%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-between;padding:10px 32px;z-index:1000;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;}
+    .nav-logo img{width:32px;height:32px;}
+    .nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;}
+    .nav-link{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;transition:background .2s,color .2s;white-space:nowrap;background:transparent;}
+    .nav-link:hover{background:rgb(219,234,241);color:#000;}
+    .nav-link.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown{position:relative;display:inline-block;}
+    .nav-dropdown-trigger{text-decoration:none;color:#444;font-size:14px;font-weight:normal;padding:7px 18px;border-radius:5px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s;white-space:nowrap;}
+    .nav-dropdown-trigger:hover{background:rgb(219,234,241);color:#000;}
+    .nav-dropdown-trigger::after{content:'▾';font-size:10px;opacity:.6;}
+    .nav-dropdown-trigger.active{background:rgb(88,196,243);color:#fff;font-weight:bold;}
+    .nav-dropdown-trigger.active::after{opacity:1;}
+    .nav-dropdown-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:8px;z-index:200;min-width:200px;}
+    .nav-dropdown-menu-inner{background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);overflow:hidden;}
+    .nav-dropdown:hover .nav-dropdown-menu{display:block;}
+    .nav-dropdown-item{display:block;text-decoration:none;color:#333;font-size:13px;font-weight:600;padding:11px 18px;transition:background .15s,color .15s;border-bottom:1px solid rgba(0,0,0,.05);}
+    .nav-dropdown-item:last-child{border-bottom:none;}
+    .nav-dropdown-item:hover{background:rgb(219,234,241);color:rgb(37,158,210);}
+    .nav-legal{display:flex;align-items:center;gap:4px;}
+    .nav-policy{text-decoration:none;color:#999;font-size:12px;padding:7px 14px;border-radius:5px;transition:color .2s,background .2s;white-space:nowrap;}
+    .nav-policy:hover{color:#444;background:rgb(219,234,241);}
+    .nav-policy.active{color:rgb(37,158,210);font-weight:600;}
+    .nav-legal-sep{color:#ddd;font-size:12px;user-select:none;}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:5px;transition:background .2s;}
+    .nav-hamburger:hover{background:rgb(219,234,241);}
+    .nav-hamburger span{display:block;width:22px;height:2px;background:#444;border-radius:2px;}
+    .nav-hamburger span+span{margin-top:5px;}
+    .nav-mobile-menu{display:none;position:fixed;top:52px;left:0;width:100%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:999;flex-direction:column;padding:8px 0 12px;}
+    .nav-mobile-menu.open{display:flex;}
+    .nav-mobile-item{text-decoration:none;color:#333;font-size:15px;font-weight:600;padding:13px 24px;border-bottom:1px solid rgba(0,0,0,.04);transition:background .15s;}
+    .nav-mobile-item:hover{background:rgb(219,234,241);}
+    .nav-mobile-item.active{color:rgb(88,196,243);}
+    .nav-mobile-sep{height:1px;background:rgba(0,0,0,.06);margin:4px 0;}
+    .nav-mobile-legal{text-decoration:none;color:#999;font-size:13px;padding:10px 24px;display:block;transition:background .15s;}
+    .nav-mobile-legal:hover{background:rgb(219,234,241);}
+    @media(max-width:768px){
+      .navbar{padding:10px 16px;} .nav-links{display:none;} .nav-legal{display:none;}
+      .nav-hamburger{display:flex;flex-direction:column;justify-content:center;}
+    }
+
+    /* ── CONTENT ── */
+    .header{text-align:center;margin-bottom:24px;}
+    .header .tag{display:inline-block;background:rgba(88,196,243,.18);color:var(--blue-dk);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;}
+    .header h1{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;text-transform:uppercase;color:var(--dark);line-height:1.0;letter-spacing:-0.5px;}
+    .header h1 span{color:var(--blue);}
+    .header p{margin-top:6px;font-size:13px;color:var(--muted);}
+    .card{background:var(--white);border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.10);width:100%;max-width:720px;padding:28px 32px 24px;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dark);margin-bottom:14px;}
+    .section-label span{color:var(--blue);}
+    .divider{height:1px;background:#e8f1f6;margin:20px 0;}
+
+    /* mode / sub selector */
+    .mode-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;}
+    .mode-btn{padding:11px 16px;font-size:14px;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue-dk);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .mode-btn:hover{background:rgb(238,246,249);}
+    .mode-btn.active{background:var(--blue);color:#fff;}
+    .sub-nav{display:flex;gap:6px;justify-content:center;margin-bottom:18px;}
+    .sub-btn{padding:6px 16px;font-size:12px;border-radius:16px;border:1px solid #ccc;background:#fff;color:#555;cursor:pointer;font-family:'Barlow',sans-serif;}
+    .sub-btn.active{background:var(--dark);color:#fff;border-color:var(--dark);font-weight:700;}
+
+    /* quick target chips */
+    .quick-targets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+    .quick-target-btn{padding:8px 16px;font-size:13px;font-weight:700;border-radius:20px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;font-family:'Barlow',sans-serif;}
+    .quick-target-btn:hover{background:#f2f2f2;}
+    .quick-target-btn.active{background:var(--dark);color:#fff;}
+
+    .field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+    .field select,.field input{width:100%;padding:9px 12px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;appearance:none;}
+    .field select:focus,.field input:focus{border-color:var(--blue);background:#fff;}
+
+    .column-input{display:grid;grid-template-columns:1.6fr 1fr 1.2fr auto;gap:8px;align-items:center;margin-bottom:10px;}
+    .column-input select,.column-input input{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .column-input select:focus,.column-input input:focus{border-color:var(--blue);background:#fff;}
+    .column-input button{background:#fdeaea;color:#d94040;border:none;border-radius:8px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+    .target-row{display:grid;grid-template-columns:1.6fr 1.2fr;gap:8px;align-items:center;margin-bottom:10px;}
+    .target-row select{padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#f7fafc;outline:none;}
+    .target-row select:focus{border-color:var(--blue);background:#fff;}
+    #addInputBtn{margin-top:2px;margin-bottom:6px;background:none;border:2px dashed #cfe0e8;color:var(--blue-dk);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;width:100%;}
+    #addInputBtn:hover{background:#f4fafd;}
+    #predictionForm button[type="submit"]{width:100%;margin-top:6px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+    #predictionForm button[type="submit"]:hover{background:var(--blue-dk);}
+
+    .result-box{background:var(--dark);border-radius:12px;padding:20px 24px;text-align:center;}
+    .result-label-small{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px;}
+    .result-time-big{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;color:var(--white);line-height:1;letter-spacing:-1px;}
+    .result-mae{font-size:17px;font-weight:700;color:rgba(255,255,255,.75);margin-top:10px;}
+
+    .error{background:#fdeaea;border-radius:10px;padding:14px 18px;margin-top:14px;color:#b23b3b;font-size:13px;font-weight:600;}
+    .warning-note{background:#fff8e1;border-radius:10px;padding:12px 16px;margin-top:10px;color:#8a6d1a;font-size:12px;font-weight:600;text-align:center;}
+    .warning-note.severe{background:#fdead9;color:#a04a0a;border:1px solid #f0b784;}
+
+    /* explanation section, About-page style */
+    .full-text-section{background:#fff;border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,.08);width:100%;max-width:720px;padding:40px 40px;margin-top:28px;}
+    .section-tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dk);margin-bottom:10px;}
+    .full-text-section h2{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:#111;margin-bottom:16px;line-height:1.15;text-transform:uppercase;}
+    .full-text-section p{font-size:14px;color:#555;line-height:1.8;}
+    .full-text-section p+p{margin-top:12px;}
+
+    @media(max-width:600px){
+      .card{padding:20px 16px 18px;}
+      .header h1{font-size:34px;}
+      .column-input{grid-template-columns:1fr;}
+      .target-row{grid-template-columns:1fr;}
+      .full-text-section{padding:28px 22px;}
+    }
+  
+    .toggle-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;}
+    .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:end;}
+    .check-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;}
+    .check-row input{width:16px;height:16px;accent-color:var(--blue-dk);}
+    .result-sub{font-size:13px;color:rgba(255,255,255,.6);margin-top:8px;min-height:1em;}
+    .result-unit{font-size:20px;font-weight:700;color:rgba(255,255,255,.7);margin-left:6px;letter-spacing:0;}
+    .eq-table,.coef-table{width:100%;border-collapse:collapse;font-size:14px;}
+    .eq-table td,.coef-table td,.coef-table th{padding:9px 10px;border-bottom:1px solid #edf3f7;text-align:left;}
+    .coef-table th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);}
+    .eq-table td.eq-mark{text-align:right;font-weight:700;color:var(--dark);font-variant-numeric:tabular-nums;}
+    .eq-wrap{margin-top:18px;}
+    .eq-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;color:var(--dark);margin-bottom:8px;}
+    .loading{text-align:center;color:var(--muted);font-size:14px;padding:20px 0;}
+    .faq h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:#111;margin:22px 0 8px;text-transform:uppercase;}
+    .faq a,.full-text-section a{color:var(--blue-dk);font-weight:600;}
+    .source-note{font-size:12px;color:#888;margin-top:14px;line-height:1.6;}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr;}}
+
+    .ce-table{width:100%;border-collapse:collapse;}
+    .ce-table td{padding:7px 6px;border-bottom:1px solid #edf3f7;vertical-align:middle;}
+    .ce-table tr.ce-day td{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;color:var(--blue-dk);letter-spacing:1px;padding-top:14px;border-bottom:2px solid #e0eaf0;}
+    .ce-ev{font-weight:700;color:var(--dark);font-size:14px;width:38%;}
+    .ce-unit{display:block;font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.6px;}
+    .ce-table input[type=text]{width:100%;padding:9px 10px;border:2px solid #e0eaf0;border-radius:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;background:#f7fafc;outline:none;}
+    .ce-table input[type=text]:focus{border-color:var(--blue);background:#fff;}
+    .ce-table input.bad{border-color:#e08a8a;background:#fdf3f3;}
+    .ce-hand{width:62px;font-size:12px;color:var(--muted);white-space:nowrap;}
+    .ce-hand input{accent-color:var(--blue-dk);vertical-align:middle;}
+    .ce-pts{width:62px;text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;}
+    .ce-actions{display:flex;justify-content:flex-end;margin-top:10px;}
+    .ce-actions button{background:none;border:none;color:var(--blue-dk);font-weight:700;font-size:13px;cursor:pointer;}
+    .ce-sticky{margin-top:16px;}
+    @media(max-width:600px){#ceFormatNav .mode-btn{padding:8px 12px;font-size:13px;}.ce-ev{width:34%;font-size:13px;}.ce-pts{font-size:19px;width:50px;}.ce-hand{width:48px;}}
+
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Decathlon & Heptathlon Calculator", "url": "https://sprintcalculator.com/combined-events-calculator.html", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TJFTKC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Sprint Calculator"></a>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="index.html" class="nav-dropdown-trigger active">Calculators</a>
+      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+        <a href="index.html" class="nav-dropdown-item">Sprint Calculator</a>
+        <a href="conditions_converter.html" class="nav-dropdown-item">Conditions Converter</a>
+        <a href="percentiles.html" class="nav-dropdown-item">Percentiles</a>
+        <a href="world-athletics-points.html" class="nav-dropdown-item">World Athletics Points</a>
+        <a href="combined-events-calculator.html" class="nav-dropdown-item active">Decathlon &amp; Heptathlon</a>
+      </div></div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="gear.html" class="nav-dropdown-trigger">Gear</a>
+      <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+        <a href="gear.html" class="nav-dropdown-item">All Gear</a>
+        <a href="gear.html#timing" class="nav-dropdown-item">Timing</a>
+        <a href="gear.html#performance-tech" class="nav-dropdown-item">Performance Tech</a>
+        <a href="gear.html#nutrition-recovery" class="nav-dropdown-item">Nutrition & Recovery</a>
+      </div></div>
+    </div>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+  <div class="nav-legal">
+    <a href="privacy.html" class="nav-policy">Privacy</a>
+    <span class="nav-legal-sep">·</span>
+    <a href="terms_cond.html" class="nav-policy">Terms</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-mobile-item active">Calculators</a>
+  <a href="index.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Sprint Calculator</a>
+  <a href="conditions_converter.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Conditions Converter</a>
+  <a href="percentiles.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Percentiles</a>
+  <a href="world-athletics-points.html" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">World Athletics Points</a>
+  <a href="combined-events-calculator.html" class="nav-mobile-item active" style="padding-left:36px;font-weight:400;font-size:14px;">Decathlon &amp; Heptathlon</a>
+  <a href="gear.html" class="nav-mobile-item">Gear</a>
+  <a href="gear.html#timing" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Timing</a>
+  <a href="gear.html#performance-tech" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Performance Tech</a>
+  <a href="gear.html#nutrition-recovery" class="nav-mobile-item" style="padding-left:36px;font-weight:400;font-size:14px;">Nutrition & Recovery</a>
+  <a href="about.html" class="nav-mobile-item">About</a>
+  <div class="nav-mobile-sep"></div>
+  <a href="privacy.html" class="nav-mobile-legal">Privacy Policy</a>
+  <a href="terms_cond.html" class="nav-mobile-legal">Terms & Conditions</a>
+</div>
+
+
+<div class="header">
+  <div class="tag">Official IAAF Formulas</div>
+  <h1>Decathlon &amp; <span>Heptathlon</span> Calculator</h1>
+  <p>Score every event of a decathlon, heptathlon or indoor pentathlon, live.</p>
+</div>
+
+<div class="card">
+  <div id="ceFormatNav" class="mode-nav">
+    <button type="button" class="mode-btn active" data-fmt="dec">Decathlon</button>
+    <button type="button" class="mode-btn" data-fmt="hep">Heptathlon</button>
+    <button type="button" class="mode-btn" data-fmt="hepi">Indoor Heptathlon</button>
+    <button type="button" class="mode-btn" data-fmt="pent">Indoor Pentathlon</button>
+    <button type="button" class="mode-btn" data-fmt="decw">Women's Decathlon</button>
+  </div>
+  <table class="ce-table"><tbody id="ceRows"></tbody></table>
+  <div class="ce-actions"><button type="button" id="ceReset">Clear all</button></div>
+  <div id="ceError" class="error" style="display:none;">Check the highlighted marks. Times: 10.85 or 4:35.20. Field events: metres, e.g. 7.10.</div>
+  <div class="result-box ce-sticky">
+    <div class="result-label-small" id="ceTotalLabel">—</div>
+    <div class="result-time-big"><span id="ceTotal">0</span><span class="result-unit">points</span></div>
+    <div class="result-sub" id="ceDays"></div>
+  </div>
+</div>
+
+<div class="full-text-section faq">
+  <div class="section-tag">How It Works</div>
+  <h2>How Combined Events Are Scored</h2>
+  <p>Decathlon, heptathlon and pentathlon totals use the IAAF Scoring Tables for Combined Events (2001 edition, still in force at World Athletics). Each event has its own formula, and the points for each event are added up to give the final score.</p>
+  <p><strong>Track events:</strong> points = a × (b − T)<sup>c</sup>, with T the time in seconds.<br>
+  <strong>Jumps:</strong> points = a × (M − b)<sup>c</sup>, with M the mark in <em>centimetres</em>.<br>
+  <strong>Throws:</strong> points = a × (D − b)<sup>c</sup>, with D the distance in metres.</p>
+  <p>The result is always rounded <em>down</em> to a whole number. You can type marks in metres; the calculator converts jumps to centimetres for you. We checked the calculator against the official printed tables: it matches tens of thousands of table entries.</p>
+
+  <h3>Hand-timed marks</h3>
+  <p>For hand times, the rules add 0.24 seconds to events shorter than 400m and 0.14 seconds to the 400m before scoring. There is no adjustment above 400m. Tick <em>hand</em> next to the event to apply it.</p>
+
+  <h3>Order of events</h3>
+  <p><strong>Decathlon:</strong> day 1 100m, long jump, shot put, high jump, 400m; day 2 110m hurdles, discus, pole vault, javelin, 1500m.<br>
+  <strong>Heptathlon:</strong> day 1 100m hurdles, high jump, shot put, 200m; day 2 long jump, javelin, 800m.<br>
+  <strong>Indoor heptathlon (men):</strong> day 1 60m, long jump, shot put, high jump; day 2 60m hurdles, pole vault, 1000m.<br>
+  <strong>Indoor pentathlon (women):</strong> 60m hurdles, high jump, shot put, long jump, 800m.</p>
+
+  <h3>What is a good decathlon or heptathlon score?</h3>
+  <p>The world records are 9,126 points in the decathlon (Kevin Mayer, 2018) and 7,291 points in the heptathlon (Jackie Joyner-Kersee, 1988). To compare a combined events total with other events, enter it in our <a href="world-athletics-points.html">World Athletics points calculator</a>: an 8,000-point decathlon is worth 1126 points and a 6,000-point heptathlon 1075 points in the 2025 tables.</p>
+
+  <h3>Scoring parameters: men</h3>
+  <table class="coef-table"><thead><tr><th>Event</th><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td>100m</td><td>25.4347</td><td>18.00</td><td>1.81</td></tr><tr><td>200m</td><td>5.8425</td><td>38.00</td><td>1.81</td></tr><tr><td>400m</td><td>1.53775</td><td>82.00</td><td>1.81</td></tr><tr><td>1500m</td><td>0.03768</td><td>480.00</td><td>1.85</td></tr><tr><td>110m hurdles</td><td>5.74352</td><td>28.50</td><td>1.92</td></tr><tr><td>High jump</td><td>0.8465</td><td>75.00</td><td>1.42</td></tr><tr><td>Pole vault</td><td>0.2797</td><td>100.00</td><td>1.35</td></tr><tr><td>Long jump</td><td>0.14354</td><td>220.00</td><td>1.40</td></tr><tr><td>Shot put</td><td>51.39</td><td>1.50</td><td>1.05</td></tr><tr><td>Discus</td><td>12.91</td><td>4.00</td><td>1.10</td></tr><tr><td>Javelin</td><td>10.14</td><td>7.00</td><td>1.08</td></tr><tr><td>60m (indoor)</td><td>58.0150</td><td>11.50</td><td>1.81</td></tr><tr><td>1000m (indoor)</td><td>0.08713</td><td>305.50</td><td>1.85</td></tr><tr><td>60m hurdles (indoor)</td><td>20.5173</td><td>15.50</td><td>1.92</td></tr></tbody></table>
+  <h3>Scoring parameters: women</h3>
+  <table class="coef-table"><thead><tr><th>Event</th><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td>200m</td><td>4.99087</td><td>42.50</td><td>1.81</td></tr><tr><td>800m</td><td>0.11193</td><td>254.00</td><td>1.88</td></tr><tr><td>100m hurdles</td><td>9.23076</td><td>26.70</td><td>1.835</td></tr><tr><td>High jump</td><td>1.84523</td><td>75.00</td><td>1.348</td></tr><tr><td>Long jump</td><td>0.188807</td><td>210.00</td><td>1.41</td></tr><tr><td>Shot put</td><td>56.0211</td><td>1.50</td><td>1.05</td></tr><tr><td>Javelin</td><td>15.9803</td><td>3.80</td><td>1.04</td></tr><tr><td>100m (decathlon)</td><td>17.8570</td><td>21.0</td><td>1.81</td></tr><tr><td>400m (decathlon)</td><td>1.34285</td><td>91.7</td><td>1.81</td></tr><tr><td>1500m (decathlon)</td><td>0.02883</td><td>535</td><td>1.88</td></tr><tr><td>Pole vault (decathlon)</td><td>0.44125</td><td>100</td><td>1.35</td></tr><tr><td>Discus (decathlon)</td><td>12.3311</td><td>3.00</td><td>1.10</td></tr><tr><td>60m hurdles (indoor)</td><td>20.0479</td><td>17.00</td><td>1.835</td></tr></tbody></table>
+  <p class="source-note">Source: IAAF Scoring Tables for Combined Events, 2001 edition (reprinted 2016). One printed table value (men's 60m hurdles, 12.15) is one point lower than its formula; this calculator follows the official formula.</p>
+</div>
+
+<div class="full-text-section">
+  <div class="section-tag">More Tools</div>
+  <h2>Other Calculators</h2>
+  <p><a href="world-athletics-points.html">World Athletics Points Calculator</a>: convert any single mark to World Athletics points.<br>
+  <a href="index.html">Sprint Calculator</a>: predict your 10m to 400m and hurdles times from real race data.<br>
+  <a href="conditions_converter.html">Conditions Converter</a>: adjust 100m and 200m times for wind, altitude, temperature and lane.<br>
+  <a href="percentiles.html">Percentiles</a>: see how your marks and splits rank against our race database.</p>
+</div>
+
+<script src="combined_events.js"></script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+</script>
+</body>
+</html>
